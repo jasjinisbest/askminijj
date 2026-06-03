@@ -1,0 +1,2573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiniJJ · VCE Business Management · Live AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.7.0/tabler-icons.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{
+  --green-900:#0f3d2e;--green-700:#1b6b47;--green-600:#1f8a5b;--green-500:#2ba36b;
+  --green-300:#7fd1a6;--green-100:#d3f0e0;--green-50:#eaf8f1;--cream:#fbfdf9;--white:#fff;
+  --ink:#19332a;--muted:#5f7d70;--line:#dcebe2;--amber:#e9a23b;--coral:#e8765a;
+  --shadow:0 4px 20px rgba(27,107,71,.08);--shadow-lg:0 12px 40px rgba(27,107,71,.14);--r:18px;--r-sm:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;line-height:1.15;letter-spacing:-.01em;}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 12% 18%,rgba(127,209,166,.18),transparent 40%),radial-gradient(circle at 88% 8%,rgba(43,163,107,.10),transparent 38%),radial-gradient(circle at 75% 92%,rgba(211,240,224,.5),transparent 45%);}
+nav{position:sticky;top:0;z-index:50;background:rgba(251,253,249,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+.nav-inner{max-width:1180px;margin:0 auto;padding:14px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.brand{display:flex;align-items:center;gap:11px;cursor:pointer;text-decoration:none;color:var(--ink);}
+.brand .logo{width:42px;height:42px;flex-shrink:0;}
+.brand b{font-family:'Fraunces',serif;font-size:21px;font-weight:600;}
+.brand small{display:block;font-family:'Nunito';font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-top:-2px;}
+.nav-links{display:flex;align-items:center;gap:6px;}
+.nav-links a{font-size:14.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:10px;transition:.18s;cursor:pointer;}
+.nav-links a:hover{color:var(--green-700);background:var(--green-50);}
+.nav-links a.cta{background:var(--green-600);color:#fff;}
+.nav-links a.cta:hover{background:var(--green-700);}
+.nav-links a.admin{border:1.5px solid var(--line);}
+.menu-btn{display:none;background:none;border:none;font-size:26px;color:var(--green-700);cursor:pointer;}
+.page{max-width:1180px;margin:0 auto;padding:0 26px;}
+section{display:none;animation:fade .4s ease;}
+section.active{display:block;}
+/* role gate */
+.rolewrap{max-width:760px;margin:0 auto;padding:60px 0 40px;text-align:center;}
+.role-bear{position:relative;width:130px;height:130px;margin:0 auto 10px;}
+.role-bear svg{width:130px;height:130px;animation:floaty 3.5s ease-in-out infinite;}
+.role-bear .wave-hand{position:absolute;right:10px;top:12px;font-size:38px;animation:wave 2.2s ease-in-out infinite;transform-origin:70% 70%;}
+.rolewrap h1{font-size:46px;margin-bottom:10px;}
+.rolewrap h1 em{font-style:normal;color:var(--green-600);}
+.role-sub{font-size:18px;color:var(--muted);max-width:460px;margin:0 auto 36px;}
+.rolecards{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:620px;margin:0 auto;}
+.rolecard{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;background:#fff;border:2px solid var(--green-100);border-radius:22px;padding:26px 24px;cursor:pointer;transition:.22s;box-shadow:var(--shadow);}
+.rolecard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--green-300);}
+.rolecard .rc-emoji{font-size:42px;line-height:1;margin-bottom:6px;}
+.rolecard b{font-family:'Fraunces',serif;font-size:23px;font-weight:600;}
+.rolecard small{font-size:14px;color:var(--muted);line-height:1.45;}
+.rolecard .rc-go{margin-top:12px;font-weight:800;font-size:14px;color:var(--green-600);}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{padding:60px 0 26px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;}
+.hero .pill{display:inline-flex;align-items:center;gap:7px;background:var(--green-100);color:var(--green-700);font-weight:700;font-size:13px;padding:7px 15px;border-radius:30px;margin-bottom:20px;}
+.hero h1{font-size:50px;font-weight:600;margin-bottom:18px;}
+.hero h1 em{font-style:italic;color:var(--green-600);}
+.hero p.lede{font-size:18px;color:var(--muted);max-width:520px;margin-bottom:26px;}
+.hero-btns{display:flex;gap:13px;flex-wrap:wrap;}
+.btn{font-family:'Nunito';font-weight:700;font-size:15.5px;padding:14px 26px;border-radius:14px;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:9px;transition:.2s;}
+.btn-primary{background:var(--green-600);color:#fff;box-shadow:var(--shadow);}
+.btn-primary:hover{background:var(--green-700);transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+.btn-ghost{background:#fff;color:var(--green-700);border:1.5px solid var(--line);}
+.btn-ghost:hover{border-color:var(--green-300);background:var(--green-50);}
+.hero-art{position:relative;display:flex;justify-content:center;align-items:center;}
+.bear-card{background:#fff;border-radius:28px;padding:30px;box-shadow:var(--shadow-lg);border:1px solid var(--line);position:relative;max-width:330px;width:100%;}
+.bear-card .speech{background:var(--green-50);border:1.5px solid var(--green-100);border-radius:16px 16px 16px 4px;padding:13px 16px;font-size:14.5px;color:var(--green-900);font-weight:600;margin-bottom:18px;}
+.bear-big{width:170px;height:170px;margin:0 auto;display:block;}
+.bear-card .nm{text-align:center;margin-top:12px;}
+.bear-card .nm b{font-family:'Fraunces';font-size:19px;}
+.bear-card .nm span{display:block;font-size:13px;color:var(--muted);font-weight:600;}
+.float{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 13px;box-shadow:var(--shadow);font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px;}
+.float.a{top:6px;right:-6px;color:var(--green-600);animation:bob 4s ease-in-out infinite;}
+.float.b{bottom:18px;left:-14px;color:var(--amber);animation:bob 4s ease-in-out infinite .8s;}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 42px;}
+.sec-head .eyebrow{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--green-600);margin-bottom:12px;}
+.sec-head h2{font-size:36px;margin-bottom:14px;}
+.sec-head p{font-size:17px;color:var(--muted);}
+.section-pad{padding:52px 0;}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.tool{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;transition:.22s;cursor:pointer;position:relative;overflow:hidden;}
+.tool:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--green-300);}
+.tool .ic{width:50px;height:50px;border-radius:14px;background:var(--green-50);color:var(--green-600);display:flex;align-items:center;justify-content:center;font-size:25px;margin-bottom:16px;}
+.tool.hot .ic{background:var(--amber);color:#fff;}
+.tool h3{font-size:19px;font-weight:600;margin-bottom:8px;}
+.tool p{font-size:14px;color:var(--muted);line-height:1.55;}
+.tool .tag{position:absolute;top:16px;right:16px;background:var(--amber);color:#fff;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:20px;letter-spacing:.04em;text-transform:uppercase;}
+.tool .go{margin-top:14px;font-size:13.5px;font-weight:700;color:var(--green-600);display:flex;align-items:center;gap:5px;}
+/* ===== chat-first hero ===== */
+.chat-hero{max-width:760px;margin:0 auto;padding:38px 0 20px;}
+.welcome{text-align:center;margin-bottom:26px;}
+.welcome-bear{position:relative;width:120px;height:120px;margin:0 auto 8px;}
+.welcome-bear svg{width:120px;height:120px;animation:floaty 3.5s ease-in-out infinite;}
+.welcome-bear .wave-hand{position:absolute;right:6px;top:10px;font-size:34px;animation:wave 2.2s ease-in-out infinite;transform-origin:70% 70%;}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}15%{transform:rotate(16deg)}30%{transform:rotate(-6deg)}45%{transform:rotate(14deg)}}
+.welcome h1{font-size:42px;margin-bottom:8px;}
+.welcome h1 em{font-style:normal;color:var(--green-600);}
+.welcome p{font-size:17px;color:var(--muted);max-width:440px;margin:0 auto;}
+
+.chatbox{background:#fff;border:2px solid var(--green-100);border-radius:26px;box-shadow:var(--shadow-lg);overflow:hidden;}
+.hint-label{text-align:center;font-weight:700;color:var(--muted);font-size:15px;margin:30px 0 16px;}
+.hints{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.hint{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;transition:.2s;font-family:'Nunito';}
+.hint:hover{border-color:var(--green-300);transform:translateY(-3px);box-shadow:var(--shadow);}
+.hint .hi-ic{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.hint .hi-txt{font-size:13px;color:var(--muted);line-height:1.35;}
+.hint .hi-txt b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:2px;font-weight:700;}
+
+/* chat */
+.demo-wrap{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden;max-width:780px;margin:0 auto;}
+.demo-top{background:var(--green-700);color:#fff;padding:15px 22px;display:flex;align-items:center;gap:11px;}
+.demo-top .logo{width:30px;height:30px;}
+.demo-top b{font-family:'Fraunces';font-size:16px;font-weight:600;}
+.demo-top .conn{margin-left:auto;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;}
+.dot{width:8px;height:8px;border-radius:50%;background:#9bb1a6;}
+.dot.ok{background:#7fffb0;box-shadow:0 0 8px #7fffb0;}
+.demo-body{padding:24px;display:flex;flex-direction:column;gap:14px;background:var(--cream);min-height:300px;max-height:440px;overflow-y:auto;}
+.msg{max-width:80%;padding:13px 17px;border-radius:18px;font-size:14.5px;line-height:1.6;}
+.msg.u{align-self:flex-end;background:var(--green-600);color:#fff;border-bottom-right-radius:5px;font-weight:600;white-space:pre-wrap;}
+.msg.b{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px;}
+.msg.b .who{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--green-600);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em;}
+.msg.b .who svg{width:20px;height:20px;}
+.msg.b .body{white-space:normal;}
+.msg.b .body p{margin:0 0 8px;}
+.msg.b .body p:last-child{margin-bottom:0;}
+.msg.b .body .md-h{font-family:'Fraunces',serif;font-size:15.5px;font-weight:600;margin:12px 0 6px;color:var(--green-900);}
+.msg.b .body .md-h:first-child{margin-top:0;}
+.msg.b .body .md-ul,.msg.b .body .md-ol{margin:6px 0 10px;padding-left:20px;}
+.msg.b .body .md-ul li,.msg.b .body .md-ol li{margin-bottom:5px;line-height:1.55;}
+.msg.b .body .md-ul{list-style:none;padding-left:4px;}
+.msg.b .body .md-ul li{position:relative;padding-left:18px;}
+.msg.b .body .md-ul li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--green-500);}
+.msg.b .body code{background:var(--green-50);padding:1px 5px;border-radius:5px;font-size:13px;color:var(--green-700);}
+.msg.b .body .md-table{border-collapse:collapse;width:100%;margin:8px 0 10px;font-size:13px;border-radius:10px;overflow:hidden;border:1px solid var(--line);}
+.msg.b .body .md-table th{background:var(--green-600);color:#fff;padding:8px 10px;text-align:left;font-weight:700;}
+.msg.b .body .md-table td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top;}
+.msg.b .body .md-table tr:nth-child(even) td{background:var(--green-50);}
+/* marking rubric card */
+.markcard{margin:-2px 0;}
+.mark-top{display:flex;align-items:center;gap:14px;margin-bottom:12px;}
+.mark-score{background:var(--green-600);color:#fff;border-radius:14px;padding:8px 14px;text-align:center;flex-shrink:0;}
+.mark-score b{font-family:'Fraunces',serif;font-size:22px;font-weight:600;display:block;line-height:1;}
+.mark-score span{font-size:10px;text-transform:uppercase;letter-spacing:.05em;opacity:.85;}
+.mark-verdict{font-weight:700;font-size:14.5px;color:var(--green-900);line-height:1.4;}
+.mark-crit{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px;}
+.crow{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);}
+.crow:last-child{border-bottom:none;}
+.crow .ci{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;color:#fff;}
+.crow .ci.ok{background:var(--green-500);}
+.crow .ci.half{background:var(--amber);}
+.crow .ci.no{background:var(--coral);}
+.crow .ctxt{flex:1;font-size:13.5px;line-height:1.4;}
+.crow .cmk{font-size:12.5px;font-weight:700;color:var(--muted);flex-shrink:0;}
+.mark-improve{background:var(--green-50);border-radius:12px;padding:11px 14px;font-size:13.5px;line-height:1.5;color:var(--green-900);}
+.mark-improve b{display:block;margin-bottom:3px;font-size:12.5px;color:var(--green-700);}
+/* interactive quiz */
+.quiz-lead{margin-bottom:10px;}
+.quizcard{background:#fff;border:1.5px solid var(--green-100);border-radius:16px;padding:16px 18px;margin:10px 0;}
+.quiz-q{font-weight:700;font-size:15px;margin-bottom:12px;color:var(--ink);}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{text-align:left;background:var(--cream);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font-family:'Nunito';font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;transition:.15s;}
+.quiz-opt:hover{border-color:var(--green-300);background:var(--green-50);}
+.quiz-opt.locked{cursor:default;}
+.quiz-opt.correct{background:var(--green-100);border-color:var(--green-500);color:var(--green-900);}
+.quiz-opt.wrong{background:#fdecea;border-color:var(--coral);color:#a33;}
+.quiz-fb{margin-top:10px;font-size:13.5px;line-height:1.5;display:none;}
+.quiz-fb.show{display:block;}
+.quiz-tag{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--green-600);background:var(--green-50);border-radius:20px;padding:3px 10px;margin-bottom:9px;}
+.fill-gap{display:inline-block;min-width:54px;border-bottom:2px solid var(--green-400);text-align:center;color:var(--green-600);font-weight:800;}
+.fill-row{display:flex;gap:8px;align-items:center;}
+.fill-input{flex:1;border:1.5px solid var(--line);border-radius:11px;padding:10px 13px;font-family:'Nunito';font-size:14px;}
+.fill-input:focus{outline:none;border-color:var(--green-300);}
+.fill-input.right{border-color:var(--green-500);background:var(--green-50);}
+.fill-input.wrong{border-color:var(--coral);background:#fdecea;}
+.tf-row{display:flex;gap:10px;}
+.tf-btn{flex:1;background:var(--cream);border:1.5px solid var(--line);border-radius:12px;padding:12px;font-family:'Nunito';font-weight:700;font-size:14.5px;color:var(--ink);cursor:pointer;transition:.15s;}
+.tf-btn:hover{border-color:var(--green-300);}
+.tf-btn.locked{cursor:default;}
+.tf-btn.correct{background:var(--green-100);border-color:var(--green-500);color:var(--green-900);}
+.tf-btn.wrong{background:#fdecea;border-color:var(--coral);color:#a33;}
+.order-hint{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:9px;}
+.order-pool{display:flex;flex-direction:column;gap:7px;}
+.order-item{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:10px 13px;font-family:'Nunito';font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;transition:.15s;}
+.order-item:hover{border-color:var(--green-300);}
+.order-item.chosen{opacity:.4;cursor:default;}
+.order-seq{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
+.order-chip{background:var(--green-50);border:1.5px solid var(--green-100);border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:600;}
+.order-chip.ok{background:var(--green-100);border-color:var(--green-500);}
+.order-chip.bad{background:#fdecea;border-color:var(--coral);}
+.order-chip b{color:var(--green-700);margin-right:4px;}
+.fb-ok{color:var(--green-600);font-weight:800;}
+.fb-no{color:var(--coral);font-weight:800;}
+/* flip cards */
+.matchwrap{margin:10px 0;}
+.match-hint{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:10px;}
+.match-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.flipcard{perspective:1000px;min-height:130px;cursor:pointer;}
+.flip-inner{position:relative;width:100%;height:130px;transition:transform .5s;transform-style:preserve-3d;}
+.flipcard.flipped .flip-inner{transform:rotateY(180deg);}
+.flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;overflow:auto;}
+.flip-front{font-size:14px;}
+.flip-back{font-size:12.5px;}
+.flip-front{background:var(--green-600);color:#fff;font-weight:800;font-family:'Fraunces',serif;}
+.flip-back{background:#fff;border:1.5px solid var(--green-100);color:var(--ink);font-weight:600;transform:rotateY(180deg);line-height:1.4;}
+/* case study stimulus */
+.casecard{background:#fff;border:1.5px solid var(--green-100);border-radius:16px;padding:18px 20px;margin:10px 0;}
+.case-title{font-family:'Fraunces',serif;font-weight:600;font-size:18px;color:var(--green-900);margin-bottom:6px;}
+.case-task{font-size:13.5px;color:var(--muted);font-weight:600;background:var(--green-50);border-radius:10px;padding:9px 12px;margin-bottom:14px;}
+.case-text{font-size:15px;line-height:1.9;color:var(--ink);}
+.case-key,.case-plain{cursor:pointer;border-radius:5px;padding:1px 2px;transition:.12s;}
+.case-key:hover,.case-plain:hover{background:#f3f0e6;}
+.case-key.picked{background:#fff3bf;box-shadow:0 0 0 2px #ffe066;}
+.case-plain.miss{background:#fdecea;}
+.case-key.hit{background:var(--green-100);box-shadow:0 0 0 2px var(--green-400);}
+.case-key.missed{background:#fff;box-shadow:0 0 0 2px var(--coral);}
+.case-actions{margin-top:16px;display:flex;align-items:center;gap:12px;}
+.case-progress{font-size:13px;color:var(--muted);font-weight:700;}
+.case-feedback{margin-top:14px;display:none;}
+.case-feedback.show{display:block;}
+.case-result{font-size:14.5px;font-weight:700;margin-bottom:10px;color:var(--green-900);}
+.case-hint{display:flex;gap:10px;align-items:flex-start;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:8px;font-size:13.5px;line-height:1.5;}
+.case-hint.got{border-color:var(--green-300);}
+.case-hint .ch-badge{width:22px;height:22px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;}
+.case-hint.got .ch-badge{background:var(--green-500);}
+.case-hint.miss .ch-badge{background:var(--amber);}
+.case-follow{margin-top:14px;background:var(--green-50);border:1px solid var(--green-100);border-radius:12px;padding:14px 16px;}
+.cf-title{font-weight:800;font-size:13.5px;color:var(--green-700);margin-bottom:8px;}
+.cf-q{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.5;}
+.cf-opts{display:flex;flex-direction:column;gap:7px;}
+.cf-opt{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:10px 13px;font-family:'Nunito';font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;transition:.15s;}
+.cf-opt:hover{border-color:var(--green-300);}
+.cf-opt.locked{cursor:default;}
+.cf-opt.correct{background:var(--green-100);border-color:var(--green-500);color:var(--green-900);}
+.cf-opt.wrong{background:#fdecea;border-color:var(--coral);color:#a33;}
+.cf-fb{margin-top:9px;font-size:13px;line-height:1.5;display:none;}
+.cf-fb.show{display:block;}
+.cf-box{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:10px 13px;font-family:'Nunito';font-size:13.5px;resize:vertical;min-height:60px;}
+.cf-box:focus{outline:none;border-color:var(--green-300);}
+.cf-model{display:none;margin-top:10px;}
+.cf-model.show{display:block;}
+.cf-model-in{background:#fff;border:1px solid var(--green-100);border-radius:11px;padding:11px 13px;font-size:13.5px;line-height:1.55;}
+.quizpick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.qp-btn{background:var(--green-50);border:1.5px solid var(--green-100);border-radius:30px;padding:9px 15px;font-family:'Nunito';font-weight:700;font-size:13.5px;color:var(--green-700);cursor:pointer;transition:.15s;}
+.qp-btn:hover{background:var(--green-100);border-color:var(--green-300);}
+.qp-topic{flex:1;min-width:160px;border:1.5px solid var(--line);border-radius:30px;padding:9px 15px;font-family:'Nunito';font-size:13.5px;}
+.qp-topic:focus{outline:none;border-color:var(--green-300);}
+.msg.b.err{background:#fdecea;border-color:#f5c6c0;}
+.typing span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green-300);margin-right:3px;animation:blink 1.2s infinite;}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.composer{display:flex;gap:10px;padding:16px 24px;border-top:1px solid var(--line);background:#fff;align-items:flex-end;}
+.composer textarea{flex:1;border:1.5px solid var(--line);border-radius:20px;padding:12px 18px;font-family:'Nunito';font-size:15px;resize:none;line-height:1.45;max-height:140px;overflow-y:auto;}
+.composer textarea:focus{outline:none;border-color:var(--green-300);}
+.composer input{flex:1;border:1.5px solid var(--line);border-radius:30px;padding:12px 18px;font-family:'Nunito';font-size:15px;}
+.composer input:focus{outline:none;border-color:var(--green-300);}
+.composer button{background:var(--green-600);color:#fff;border:none;width:46px;height:46px;border-radius:50%;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.composer button:hover{background:var(--green-700);}
+.composer button:disabled{opacity:.5;cursor:not-allowed;}
+.action-row{display:flex;gap:10px;padding:14px 24px 0;background:#fff;}
+.focuspicker{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:4px;}
+.focus-opt{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-family:'Nunito';font-weight:700;font-size:14px;color:var(--ink);cursor:pointer;transition:.2s;text-align:left;}
+.focus-opt:hover{border-color:var(--green-300);background:var(--green-50);transform:translateY(-2px);}
+.focus-opt span{font-size:19px;line-height:1;}
+.action-btn{display:inline-flex;align-items:center;gap:7px;background:var(--green-50);color:var(--green-700);border:1.5px solid var(--green-100);border-radius:30px;padding:9px 16px;font-family:'Nunito';font-weight:700;font-size:14px;cursor:pointer;transition:.2s;}
+.action-btn:hover{background:var(--green-100);border-color:var(--green-300);transform:translateY(-1px);}
+.action-btn .ab-emoji{font-size:17px;line-height:1;}
+.send-btn{background:var(--green-600)!important;color:#fff!important;border:none!important;width:auto!important;height:auto!important;border-radius:30px!important;padding:12px 22px!important;font-family:'Nunito'!important;font-weight:700!important;font-size:15px!important;gap:7px!important;flex-shrink:0;}
+.send-btn:hover{background:var(--green-700)!important;}
+.send-btn .ab-emoji{font-size:15px;}
+.attach-btn{background:var(--green-50)!important;color:var(--green-600)!important;border:1.5px solid var(--line)!important;flex-shrink:0;}
+.attach-btn:hover{background:var(--green-100)!important;}
+.attachstrip{display:flex;gap:8px;flex-wrap:wrap;padding:10px 24px 0;background:#fff;}
+.attach-chip{display:flex;align-items:center;gap:8px;background:var(--green-50);border:1.5px solid var(--green-100);border-radius:12px;padding:6px 10px;font-size:13px;font-weight:600;color:var(--green-700);max-width:240px;}
+.attach-chip img{width:30px;height:30px;border-radius:7px;object-fit:cover;flex-shrink:0;}
+.attach-chip .fi{width:30px;height:30px;border-radius:7px;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.attach-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.attach-chip .x{background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;padding:0;margin-left:2px;}
+/* download button inside MiniJJ messages */
+.dl-btn{display:inline-flex;align-items:center;gap:7px;background:var(--green-600);color:#fff;border:none;border-radius:12px;padding:9px 15px;font-family:'Nunito';font-weight:700;font-size:13.5px;cursor:pointer;margin-top:10px;margin-right:8px;transition:.2s;}
+.dl-btn.dl-word{background:#2b579a;}
+.dl-btn.dl-word:hover{background:#1e3f70;}
+.dl-btn:hover{background:var(--green-700);}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 24px 18px;background:#fff;}
+.chip{background:var(--green-50);border:1.5px solid var(--line);border-radius:30px;padding:8px 15px;font-size:13px;font-weight:700;color:var(--green-700);cursor:pointer;transition:.18s;}
+.chip:hover{border-color:var(--green-300);background:var(--green-100);}
+/* admin */
+/* lock screen */
+.lockwrap{display:flex;justify-content:center;align-items:center;min-height:60vh;padding:20px 0;}
+.lockcard{background:#fff;border:2px solid var(--green-100);border-radius:26px;box-shadow:var(--shadow-lg);padding:38px 34px;max-width:380px;width:100%;text-align:center;}
+.lock-bear{width:90px;height:90px;margin:0 auto 6px;}
+.lock-bear svg{width:90px;height:90px;}
+.lockcard h3{font-size:24px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.lockcard h3 i{color:var(--green-600);}
+.lockcard p{color:var(--muted);font-size:14.5px;margin-bottom:20px;}
+.lockcard input{width:100%;border:1.5px solid var(--line);border-radius:var(--r-sm);padding:13px 16px;font-family:'Nunito';font-size:15px;text-align:center;}
+.lockcard input:focus{outline:none;border-color:var(--green-400);}
+.lockerr{color:var(--coral);font-weight:700;font-size:13.5px;margin:12px 0 0;min-height:18px;}
+.admin-hero{background:linear-gradient(135deg,var(--green-700),var(--green-900));border-radius:26px;padding:40px 44px;color:#fff;margin-bottom:30px;position:relative;overflow:hidden;}
+/* teacher tabs */
+.ttabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
+.ttab{background:#fff;border:1.5px solid var(--line);border-radius:30px;padding:10px 18px;font-family:'Nunito';font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;transition:.18s;}
+.ttab:hover{border-color:var(--green-300);color:var(--green-700);}
+.ttab.active{background:var(--green-600);color:#fff;border-color:var(--green-600);}
+.tpanel{display:none;animation:fade .35s ease;}
+.tpanel.active{display:block;}
+.tool-out{margin-top:18px;}
+.tool-out:empty{margin-top:0;}
+.tool-out .render{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:14.5px;line-height:1.6;}
+.tool-out .render h3.md-h,.tool-out .render h4.md-h,.tool-out .render h5.md-h{font-family:'Fraunces',serif;color:var(--green-900);margin:12px 0 6px;}
+.tool-out .render .md-ul{list-style:none;padding-left:4px;}
+.tool-out .render .md-ul li{position:relative;padding-left:18px;margin-bottom:5px;}
+.tool-out .render .md-ul li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--green-500);}
+.tool-out .render .md-table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+.tool-out .render .md-table th{background:var(--green-600);color:#fff;padding:7px 9px;text-align:left;}
+.tool-out .render .md-table td{padding:6px 9px;border-top:1px solid var(--line);}
+.hw-row{display:flex;gap:12px;}
+.dlpair{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+/* roster */
+.roster-tbl{width:100%;border-collapse:collapse;font-size:13.5px;}
+.roster-tbl th{text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;border-bottom:2px solid var(--line);}
+.roster-tbl td{padding:9px 10px;border-bottom:1px solid var(--line);}
+.roster-tbl tr:hover td{background:var(--green-50);}
+.roster-name{font-weight:700;}
+.roster-marks{display:flex;gap:5px;flex-wrap:wrap;}
+.rmark{background:var(--green-50);border:1px solid var(--green-100);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;color:var(--green-700);}
+.rtrend{font-weight:800;font-size:13px;}
+.rtrend.up{color:var(--green-600);}.rtrend.down{color:var(--coral);}.rtrend.flat{color:var(--muted);}
+/* checklist */
+.ck-group{margin-bottom:18px;}
+.ck-group h4{font-family:'Fraunces',serif;font-size:16px;color:var(--green-900);margin-bottom:8px;}
+.ck-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;}
+.ck-item:last-child{border:none;}
+.ck-box{width:22px;height:22px;border-radius:6px;border:2px solid var(--green-300);flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:800;transition:.15s;margin-top:1px;}
+.ck-item.done .ck-box{background:var(--green-500);border-color:var(--green-500);}
+.ck-item .ck-txt{font-size:14px;line-height:1.45;}
+.ck-item.done .ck-txt{color:var(--muted);text-decoration:line-through;}
+.admin-hero::after{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.06);}
+.admin-hero .pill{background:rgba(255,255,255,.15);color:#fff;display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13px;padding:7px 15px;border-radius:30px;margin-bottom:18px;}
+.admin-hero h2{color:#fff;font-size:32px;margin-bottom:12px;}
+.admin-hero p{font-size:16px;opacity:.9;max-width:620px;}
+.admin-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:start;}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow);}
+.card h3{font-size:21px;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+.card h3 i{color:var(--green-600);}
+.card .sub{color:var(--muted);font-size:14.5px;margin-bottom:20px;}
+.field{margin-bottom:18px;}
+.field label{font-weight:700;font-size:14px;display:block;margin-bottom:8px;}
+.field textarea,.field input{width:100%;border:1.5px solid var(--line);border-radius:var(--r-sm);padding:12px 15px;font-family:'Nunito';font-size:14.5px;resize:vertical;}
+.field textarea:focus,.field input:focus{outline:none;border-color:var(--green-400);}
+.field textarea{min-height:150px;line-height:1.6;}
+.banner{border-radius:var(--r-sm);padding:14px 16px;font-size:14px;font-weight:600;margin-bottom:20px;display:flex;gap:10px;align-items:flex-start;}
+.banner.warn{background:#fef3e2;color:#9a6a16;border:1px solid #f3d9a8;}
+.banner i{font-size:19px;flex-shrink:0;margin-top:1px;}
+.drop{border:2px dashed var(--green-300);border-radius:var(--r-sm);padding:28px 20px;text-align:center;background:var(--green-50);transition:.2s;cursor:pointer;margin-bottom:16px;}
+.drop:hover{background:var(--green-100);}
+.drop i{font-size:34px;color:var(--green-600);}
+.drop p{font-weight:700;margin-top:8px;font-size:15px;}
+.drop small{color:var(--muted);font-size:13px;}
+.doc{display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid var(--line);}
+.doc:last-child{border-bottom:none;}
+.doc .fic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:var(--green-50);color:var(--green-600);}
+.doc .meta{flex:1;}.doc .meta b{font-size:14px;font-weight:700;display:block;}
+.doc .meta span{font-size:12px;color:var(--muted);}
+.doc .del{background:none;border:none;color:var(--coral);cursor:pointer;font-size:18px;}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px;}
+.stat{background:var(--green-50);border-radius:var(--r-sm);padding:18px;}
+.stat b{font-family:'Fraunces';font-size:28px;font-weight:600;color:var(--green-700);display:block;}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:600;}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);}
+.toggle-row:last-of-type{border:none;}
+.toggle-row .t b{font-size:14px;font-weight:700;display:block;}
+.toggle-row .t small{color:var(--muted);font-size:12.5px;}
+.sw{width:46px;height:26px;border-radius:20px;background:var(--line);position:relative;cursor:pointer;transition:.2s;flex-shrink:0;}
+.sw.on{background:var(--green-500);}
+.sw::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
+.sw.on::after{left:23px;}
+.saved-flash{color:var(--green-600);font-weight:700;font-size:13px;opacity:0;transition:.3s;}
+.saved-flash.show{opacity:1;}
+footer{background:var(--green-900);color:#fff;padding:42px 26px 26px;margin-top:56px;}
+.foot-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;}
+.foot-inner .brand b,.foot-inner .brand small{color:#fff;}
+footer p{opacity:.7;font-size:14px;max-width:340px;margin-top:12px;}
+.foot-bot{max-width:1180px;margin:26px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;opacity:.6;text-align:center;}
+@media(max-width:980px){.hero{grid-template-columns:1fr;text-align:center}.hero .pill,.hero-btns{justify-content:center}.hero p.lede{margin:0 auto 26px}.tools{grid-template-columns:repeat(2,1fr)}.admin-grid{grid-template-columns:1fr}.hints{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.nav-links{display:none}.menu-btn{display:block}.hero h1{font-size:36px}.tools{grid-template-columns:1fr}.statrow{grid-template-columns:1fr}.sec-head h2{font-size:28px}.hints{grid-template-columns:1fr}.welcome h1{font-size:34px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="bear" viewBox="0 0 100 100">
+  <circle cx="26" cy="22" r="13" fill="#8a5a3b"/><circle cx="26" cy="22" r="7" fill="#a9744d"/>
+  <circle cx="74" cy="22" r="13" fill="#8a5a3b"/><circle cx="74" cy="22" r="7" fill="#a9744d"/>
+  <ellipse cx="50" cy="56" rx="33" ry="31" fill="#a9744d"/><ellipse cx="50" cy="64" rx="22" ry="19" fill="#e8d3b5"/>
+  <circle cx="38" cy="50" r="4.6" fill="#2b2018"/><circle cx="62" cy="50" r="4.6" fill="#2b2018"/>
+  <circle cx="39.4" cy="48.6" r="1.5" fill="#fff"/><circle cx="63.4" cy="48.6" r="1.5" fill="#fff"/>
+  <ellipse cx="50" cy="61" rx="6" ry="4.4" fill="#2b2018"/>
+  <path d="M50 65 Q50 71 44 71 M50 65 Q50 71 56 71" stroke="#2b2018" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <circle cx="30" cy="60" r="4.5" fill="#f2a9a0" opacity=".55"/><circle cx="70" cy="60" r="4.5" fill="#f2a9a0" opacity=".55"/>
+  <path d="M18 78 L34 70" stroke="#1f8a5b" stroke-width="5" stroke-linecap="round"/>
+  <rect x="40" y="80" width="20" height="15" rx="2.5" fill="#1f8a5b"/><rect x="44" y="78" width="12" height="5" rx="2" fill="#0f3d2e"/>
+</symbol>
+</svg>
+
+<nav id="topnav" style="display:none;">
+  <div class="nav-inner">
+    <a class="brand" onclick="goRole()">
+      <svg class="logo"><use href="#bear"/></svg>
+      <span><b>MiniJJ</b><small>Business Management</small></span>
+    </a>
+    <div class="nav-links" id="navlinks">
+      <a id="navchat" onclick="show('home')">Chat with MiniJJ</a>
+      <a id="navteacher" class="admin" onclick="show('teacher')" style="display:none;"><i class="ti ti-briefcase" style="font-size:15px;vertical-align:-2px"></i> Teacher tools</a>
+      <a onclick="goRole()"><i class="ti ti-switch-horizontal" style="font-size:15px;vertical-align:-2px"></i> Switch role</a>
+    </div>
+    <button class="menu-btn" onclick="var n=document.getElementById('navlinks');n.style.display=n.style.display==='flex'?'none':'flex'"><i class="ti ti-menu-2"></i></button>
+  </div>
+</nav>
+
+<!-- ROLE GATE -->
+<section id="rolegate" class="active">
+<div class="page">
+  <div class="rolewrap">
+    <div class="role-bear">
+      <svg viewBox="0 0 100 100"><use href="#bear"/></svg>
+      <span class="wave-hand">👋</span>
+    </div>
+    <h1>Welcome to <em>MiniJJ</em></h1>
+    <p class="role-sub">Hi, I'm MiniJJ — your VCE Business Management helper. First up: who's here today?</p>
+    <div class="rolecards">
+      <button class="rolecard" onclick="chooseRole('student')">
+        <span class="rc-emoji">🎒</span>
+        <b>I'm a student</b>
+        <small>Ask questions, check my work, and build study sheets</small>
+        <span class="rc-go">Let's learn →</span>
+      </button>
+      <button class="rolecard" onclick="chooseRole('teacher')">
+        <span class="rc-emoji">🍎</span>
+        <b>I'm a teacher</b>
+        <small>Plan lessons, make resources, and track my class</small>
+        <span class="rc-go">Open teacher tools →</span>
+      </button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- HOME -->
+<section id="home">
+<div class="page">
+  <!-- Chat-first hero -->
+  <div class="chat-hero">
+    <div class="welcome">
+      <div class="welcome-bear">
+        <svg viewBox="0 0 100 100"><use href="#bear"/></svg>
+        <span class="wave-hand">👋</span>
+      </div>
+      <h1>Hi, I'm <em>MiniJJ</em>!</h1>
+      <p>Your friendly study buddy for Business Management. Ask me anything — I'm here to help. 🐻</p>
+    </div>
+
+    <div class="chatbox">
+      <div class="demo-top">
+        <svg class="logo"><use href="#bear"/></svg>
+        <b>MiniJJ</b>
+        <span class="conn"><span class="dot" id="conndot"></span><span id="connlabel">Checking…</span></span>
+      </div>
+      <div class="demo-body" id="chatbody">
+        <div class="msg b"><div class="who"><svg><use href="#bear"/></svg> MiniJJ</div><div class="body">Hi, I'm MiniJJ! 🐻 Before we start — <b>what would you like to get better at today?</b> Pick one and I'll focus on it. (You can change anytime.)</div></div>
+        <div id="focuspicker" class="focuspicker">
+          <button class="focus-opt" onclick="setFocus('understanding key concepts and theory')"><span>📘</span> Understand the theory</button>
+          <button class="focus-opt" onclick="setFocus('answering exam command terms like explain, analyse and evaluate')"><span>🎯</span> Exam command terms</button>
+          <button class="focus-opt" onclick="setFocus('writing better written responses and getting more marks')"><span>✍️</span> Write better answers</button>
+          <button class="focus-opt" onclick="setFocus('applying theory to case studies and business scenarios')"><span>🏢</span> Case study skills</button>
+          <button class="focus-opt" onclick="setFocus('revising and preparing for a SAC or exam')"><span>📝</span> Revise for a SAC/exam</button>
+          <button class="focus-opt" onclick="setFocus('anything across the whole course')"><span>✨</span> A bit of everything</button>
+        </div>
+      </div>
+      <div id="attachstrip" class="attachstrip" style="display:none;"></div>
+      <div class="action-row">
+        <button class="action-btn" title="Take a photo of your work" onclick="document.getElementById('camerafile').click()"><span class="ab-emoji">📷</span> Take a photo</button>
+        <button class="action-btn" title="Upload a photo, PDF, Word doc or text file" onclick="document.getElementById('studentfile').click()"><span class="ab-emoji">📎</span> Add a file</button>
+      </div>
+      <div class="composer">
+        <input type="file" id="studentfile" accept="image/*,application/pdf,.txt,.md,.doc,.docx" style="display:none" onchange="attachStudentFile(this)">
+        <input type="file" id="camerafile" accept="image/*" capture="environment" style="display:none" onchange="attachStudentFile(this)">
+        <textarea id="chatinput" rows="1" placeholder="Type your question here…" oninput="growInput(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat();}"></textarea>
+        <button id="sendbtn" class="send-btn" onclick="sendChat()"><span class="ab-emoji">➤</span> Send</button>
+      </div>
+    </div>
+
+    <!-- Friendly hint prompts -->
+    <p class="hint-label">Not sure where to start? Try one of these 👇</p>
+    <div class="hints">
+      <button class="hint" onclick="quick('Can you explain the difference between explain and analyse?')">
+        <span class="hi-ic" style="background:#fde9c8;color:#c8881f">📘</span>
+        <span class="hi-txt"><b>I'm confused by a word</b>What does "analyse" actually mean?</span>
+      </button>
+      <button class="hint" onclick="toolStart('I want you to mark my work. Ask me to take a photo or attach my answer (or paste it), along with the question and its mark allocation, then mark it kindly against the rubric.')">
+        <span class="hi-ic" style="background:#d3f0e0;color:#1f8a5b">✅</span>
+        <span class="hi-txt"><b>Check my answer</b>Photo or type it — see your marks</span>
+      </button>
+      <button class="hint" onclick="toolStart('Help me understand a tricky concept step by step. Ask me which concept I am stuck on, then explain it simply.')">
+        <span class="hi-ic" style="background:#e0e8fd;color:#4763c9">💡</span>
+        <span class="hi-txt"><b>Explain it simply</b>Break down something tricky</span>
+      </button>
+      <button class="hint" onclick="startQuiz()">
+        <span class="hi-ic" style="background:#fbdce0;color:#c95f78">✏️</span>
+        <span class="hi-txt"><b>Quiz me</b>Tap-to-answer quiz or flashcards</span>
+      </button>
+      <button class="hint" onclick="toolStart('Give me an interactive case study stimulus to practise on. Pick a clear VCE Business Management scenario, wrap the key phrases I should identify, and let me highlight the parts worth analysing — then check me and show how to link each to theory.')">
+        <span class="hi-ic" style="background:#d8f0f3;color:#1f8a8a">🏢</span>
+        <span class="hi-txt"><b>Practise a case study</b>Highlight key info & learn to link it</span>
+      </button>
+      <button class="hint" onclick="toolStart('Build me a comprehensive, multi-page revision summary sheet. First ask me which topic or unit/area of study to focus on. Then create a thorough study sheet with clear headings covering: key definitions, all the relevant key knowledge explained simply, key theories/models, a worked example or case study link, common mistakes to avoid, command-term tips, and a set of practice questions at the end. Make it detailed enough to revise from — do not limit it to one page.')">
+        <span class="hi-ic" style="background:#ece0fb;color:#7d4bc9">📄</span>
+        <span class="hi-txt"><b>Make my study sheet</b>A full revision pack, just for me</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section id="teacher">
+<div class="page" style="padding-top:36px;">
+
+  <!-- LOCK SCREEN -->
+  <div id="adminlock" class="lockwrap">
+    <div class="lockcard">
+      <div class="lock-bear"><svg viewBox="0 0 100 100"><use href="#bear"/></svg></div>
+      <h3><i class="ti ti-lock"></i> Teacher area</h3>
+      <p>This page is for teachers only. Please enter the password to continue.</p>
+      <input type="password" id="adminpw" placeholder="Enter password" onkeydown="if(event.key==='Enter')tryUnlock()">
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:12px;" onclick="tryUnlock()"><i class="ti ti-key"></i> Unlock</button>
+      <p id="lockerr" class="lockerr"></p>
+    </div>
+  </div>
+
+  <!-- PROTECTED CONTENT -->
+  <div id="adminbody" style="display:none;">
+  <div class="admin-hero">
+    <span class="pill"><i class="ti ti-briefcase"></i> Teacher tools</span>
+    <h2>Your teaching <em>assistant</em></h2>
+    <p>Train MiniJJ, plan how to explain ideas, make homework and answer sheets, track your class, and check your lesson design — all in one place.</p>
+  </div>
+
+  <div class="ttabs">
+    <button class="ttab active" data-tab="train" onclick="teacherTab('train')">🎓 Train MiniJJ</button>
+    <button class="ttab" data-tab="unpack" onclick="teacherTab('unpack')">🔍 Unpack & explain</button>
+    <button class="ttab" data-tab="homework" onclick="teacherTab('homework')">📝 Homework maker</button>
+    <button class="ttab" data-tab="results" onclick="teacherTab('results')">📊 Class results</button>
+    <button class="ttab" data-tab="checklist" onclick="teacherTab('checklist')">📋 Briefing notes</button>
+  </div>
+
+  <div class="tpanel active" id="tab-train">
+  <div class="banner warn">
+    <i class="ti ti-key"></i>
+    <div>MiniJJ needs an AI connection to answer live. Paste your Anthropic API key below to switch MiniJJ on. <b>For a real public site, do not ship your key in the page</b> — use the tiny backend described in the setup guide so the key stays secret. This in-page field is for testing and single-device classroom use.</div>
+  </div>
+
+  <div class="statrow">
+    <div class="stat"><b id="st-docs">0</b><span>Training notes & resources added</span></div>
+    <div class="stat"><b id="st-q">0</b><span>Questions MiniJJ answered this session</span></div>
+    <div class="stat"><b id="st-conn">Off</b><span>AI connection status</span></div>
+  </div>
+
+  <div class="admin-grid">
+    <div style="display:flex;flex-direction:column;gap:24px;">
+
+      <div class="card">
+        <h3><i class="ti ti-plug"></i> Connect MiniJJ's brain</h3>
+        <p class="sub"><b>For your class (recommended):</b> paste your secure backend URL below. Students just open the page and type the class password once — they never see your key, and a daily cap protects your costs. (See the backend setup file that came with MiniJJ.)</p>
+        <div class="field">
+          <label>Secure backend URL</label>
+          <input type="text" id="backendurl" placeholder="https://minijj.yourname.workers.dev">
+        </div>
+        <button class="btn btn-primary" style="font-size:14px;padding:11px 22px;" onclick="saveBackend()"><i class="ti ti-shield-check"></i> Use secure backend</button>
+        <span class="saved-flash" id="backendflash">Saved ✓</span>
+        <hr style="border:none;border-top:1px solid var(--line);margin:20px 0;">
+        <p class="sub"><b>Or for testing on your own device:</b> paste an Anthropic API key directly. Don't use this on a public link — the key would be visible.</p>
+        <div class="field">
+          <label>Anthropic API key (testing only)</label>
+          <input type="password" id="apikey" placeholder="sk-ant-…">
+        </div>
+        <button class="btn btn-ghost" style="font-size:14px;padding:11px 22px;" onclick="saveKey()"><i class="ti ti-bolt"></i> Connect with key</button>
+        <span class="saved-flash" id="keyflash">Connected ✓</span>
+      </div>
+
+      <div class="card">
+        <h3><i class="ti ti-message-2-cog"></i> MiniJJ's teaching instructions</h3>
+        <p class="sub">This is the master prompt — how MiniJJ behaves, its tone, what it should and shouldn't do. Edit freely; this is the core of "training".</p>
+        <div class="field">
+          <textarea id="persona"></textarea>
+        </div>
+        <button class="btn btn-primary" style="font-size:14px;padding:11px 22px;" onclick="saveTraining()"><i class="ti ti-device-floppy"></i> Save instructions</button>
+        <span class="saved-flash" id="persflash">Saved ✓</span>
+      </div>
+
+      <div class="card">
+        <h3><i class="ti ti-book-upload"></i> Course knowledge & rubric</h3>
+        <p class="sub">Paste key knowledge, definitions, sample answers, and your marking rubric. MiniJJ uses this as its source of truth. (You can also drop files — their text gets added here.)</p>
+        <div class="drop" onclick="document.getElementById('filepick').click()">
+          <i class="ti ti-file-upload"></i>
+          <p>Click to add a file</p>
+          <small>PDF, TXT, MD · text is pulled out automatically · or paste below</small>
+        </div>
+        <input type="file" id="filepick" style="display:none" accept=".txt,.md,.csv,application/pdf" onchange="addFile(this)">
+        <div id="doclist" style="margin-bottom:16px;"></div>
+        <div class="field">
+          <label>Knowledge base (MiniJJ reads all of this)</label>
+          <textarea id="knowledge" placeholder="e.g.&#10;COMMAND TERMS:&#10;- Explain: make clear with reasons/causes&#10;- Analyse: break into parts, show cause-and-effect links&#10;&#10;KEY KNOWLEDGE — U3 AOS1:&#10;- Business objectives: to make a profit, to increase market share…&#10;&#10;RUBRIC (6-mark analyse):&#10;- 1 mark: accurate definition…"></textarea>
+        </div>
+        <button class="btn btn-primary" style="font-size:14px;padding:11px 22px;" onclick="saveTraining()"><i class="ti ti-device-floppy"></i> Save knowledge</button>
+        <span class="saved-flash" id="kbflash">Saved ✓</span>
+      </div>
+
+      <div class="card">
+        <h3><i class="ti ti-message-report"></i> Corrections — teach MiniJJ when it's wrong</h3>
+        <p class="sub">Add a correction whenever MiniJJ gives an off-course answer. MiniJJ will follow these every time, overriding its general knowledge.</p>
+        <div class="field">
+          <label>Add a correction / rule</label>
+          <textarea id="correction" style="min-height:90px" placeholder="e.g. CSR is NOT a business objective — it's an approach. Always clarify this distinction."></textarea>
+        </div>
+        <button class="btn btn-primary" style="font-size:14px;padding:11px 22px;" onclick="addCorrection()"><i class="ti ti-plus"></i> Save correction</button>
+        <span class="saved-flash" id="corrflash">Added ✓</span>
+        <div id="corrlist" style="margin-top:18px;"></div>
+      </div>
+
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:24px;">
+      <div class="card">
+        <h3><i class="ti ti-adjustments-alt"></i> Guardrails</h3>
+        <p class="sub">Quick behaviour switches.</p>
+        <div class="toggle-row"><div class="t"><b>Show mark estimates</b><small>Give a /6 style guide</small></div><div class="sw on" data-k="marks" onclick="this.classList.toggle('on');saveTraining()"></div></div>
+        <div class="toggle-row"><div class="t"><b>Stay strictly on-syllabus</b><small>Refuse off-topic questions</small></div><div class="sw on" data-k="onsyl" onclick="this.classList.toggle('on');saveTraining()"></div></div>
+        <div class="toggle-row"><div class="t"><b>Guide, don't just give answers</b><small>Prompt students to think</small></div><div class="sw on" data-k="guide" onclick="this.classList.toggle('on');saveTraining()"></div></div>
+        <div class="toggle-row"><div class="t"><b>Aussie spelling & examples</b><small>Local businesses & terms</small></div><div class="sw on" data-k="aus" onclick="this.classList.toggle('on');saveTraining()"></div></div>
+        <div class="toggle-row"><div class="t"><b>Let MiniJJ search the web</b><small>Look things up online to expand answers (needs web search enabled on your API account; costs per search)</small></div><div class="sw" data-k="websearch" onclick="this.classList.toggle('on');saveTraining()"></div></div>
+      </div>
+
+      <div class="card" style="background:var(--green-700);color:#fff;border:none;">
+        <h3 style="color:#fff"><i class="ti ti-refresh" style="color:var(--green-300)"></i> Test your training</h3>
+        <p class="sub" style="color:rgba(255,255,255,.85)">Saved changes apply to MiniJJ straight away. Jump to the chat and ask a question to see your training in action.</p>
+        <button class="btn" style="background:#fff;color:var(--green-700);width:100%;justify-content:center;" onclick="show('home');setTimeout(function(){document.querySelector('.chatbox').scrollIntoView({behavior:'smooth',block:'center'})},100)"><i class="ti ti-message-chatbot"></i> Open the chat</button>
+      </div>
+
+      <div class="card">
+        <h3><i class="ti ti-cloud-upload"></i> Put it online</h3>
+        <p class="sub">This whole site is one file. To make it public for everyone, host it free (see the setup guide that came with this file). For live AI without exposing your key, deploy the included serverless function.</p>
+      </div>
+    </div>
+  </div>
+  </div><!-- /tab-train -->
+
+  <!-- UNPACK & EXPLAIN -->
+  <div class="tpanel" id="tab-unpack">
+    <div class="card">
+      <h3><i class="ti ti-zoom-question"></i> Unpack a key knowledge — go deeper</h3>
+      <p class="sub">Type a concept or key knowledge point. MiniJJ will unpack it for teaching: a plain definition, the deeper "why", common misconceptions, a real example, how it links to other ideas, and ways to explain it to students at different levels.</p>
+      <div class="field">
+        <label>Key knowledge / concept</label>
+        <input type="text" id="unpackinput" placeholder="e.g. Corporate social responsibility, or Maslow's hierarchy, or the role of operations management">
+      </div>
+      <button class="btn btn-primary" onclick="runUnpack()"><i class="ti ti-sparkles"></i> Unpack it for me</button>
+      <div id="unpackout" class="tool-out"></div>
+    </div>
+  </div>
+
+  <!-- HOMEWORK MAKER -->
+  <div class="tpanel" id="tab-homework">
+    <div class="card">
+      <h3><i class="ti ti-clipboard-list"></i> Homework & question sheet maker</h3>
+      <p class="sub">Tell MiniJJ the topic and skills to target. It creates a student question sheet (with 4 lines per mark) and a <b>separate</b> answer/marking guide — two PDFs.</p>
+      <div class="field">
+        <label>Topic / key knowledge</label>
+        <input type="text" id="hwtopic" placeholder="e.g. Management styles and management skills">
+      </div>
+      <div class="field">
+        <label>Key skills to target (command terms, application, etc.)</label>
+        <input type="text" id="hwskills" placeholder="e.g. analyse and evaluate; linking theory to a case study">
+      </div>
+      <div class="hw-row">
+        <div class="field" style="flex:1;">
+          <label>How many questions?</label>
+          <select id="hwcount"><option>4</option><option>6</option><option>8</option><option>10</option></select>
+        </div>
+        <div class="field" style="flex:1;">
+          <label>Style</label>
+          <select id="hwstyle"><option value="a mix of short answer and case study">Mixed</option><option value="short answer only">Short answer</option><option value="case study based">Case study</option></select>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="runHomework()"><i class="ti ti-wand"></i> Generate sheets</button>
+      <div id="hwout" class="tool-out"></div>
+    </div>
+  </div>
+
+  <!-- CLASS RESULTS -->
+  <div class="tpanel" id="tab-results">
+    <div class="card">
+      <h3><i class="ti ti-table"></i> Class results & progress</h3>
+      <p class="sub">Upload an Excel/CSV of results — MiniJJ reads it, adds any new students automatically, and analyses the whole class. Add a task each time; progress builds across the year on this device.</p>
+      <div class="drop" onclick="document.getElementById('resultsfile').click()">
+        <i class="ti ti-file-spreadsheet"></i>
+        <p>Click to upload results (Excel or CSV)</p>
+        <small>Any layout — I'll look for student names and their marks</small>
+      </div>
+      <input type="file" id="resultsfile" accept=".xlsx,.xls,.csv" style="display:none" onchange="readResults(this)">
+      <div class="field" style="margin-top:14px;">
+        <label>Or add / paste a quick result (one per line: Name, mark)</label>
+        <textarea id="manualresults" style="min-height:70px;" placeholder="Ava Chen, 14/20&#10;Ben Lee, 11/20"></textarea>
+        <div class="hw-row" style="margin-top:8px;">
+          <input type="text" id="taskname" placeholder="Task name (e.g. SAC 1: Management)" style="flex:1;border:1.5px solid var(--line);border-radius:10px;padding:10px 13px;font-family:'Nunito';">
+          <button class="btn btn-primary" style="font-size:14px;" onclick="addManualResults()"><i class="ti ti-plus"></i> Add</button>
+        </div>
+      </div>
+      <button class="btn btn-ghost" style="margin-top:10px;" onclick="runClassAnalysis()"><i class="ti ti-chart-bar"></i> Analyse the class with MiniJJ</button>
+      <button class="btn btn-ghost" style="margin-top:10px;" onclick="clearRoster()"><i class="ti ti-trash"></i> Clear all data</button>
+    </div>
+    <div class="card" style="margin-top:20px;">
+      <h3><i class="ti ti-users"></i> Class roster & progress</h3>
+      <div id="rosterout"><p class="sub">No students yet — upload results or add them above.</p></div>
+    </div>
+    <div class="card" id="analysiscard" style="margin-top:20px;display:none;">
+      <h3><i class="ti ti-bulb"></i> MiniJJ's class analysis</h3>
+      <div id="analysisout" class="tool-out"></div>
+    </div>
+  </div>
+
+  <!-- DESIGN CHECKLIST -->
+  <div class="tpanel" id="tab-checklist">
+    <div class="card">
+      <h3><i class="ti ti-clipboard-text"></i> Study briefing notes maker</h3>
+      <p class="sub">Tell MiniJJ the unit and area of study being tested. It prepares a clear briefing/checklist for students: what was covered in this area of study, the key knowledge, and the key skills that will be assessed — so they know exactly what to revise.</p>
+      <div class="hw-row">
+        <div class="field" style="flex:1;">
+          <label>Unit</label>
+          <select id="brunit">
+            <option value="Unit 1: Planning a business">Unit 1: Planning a business</option>
+            <option value="Unit 2: Establishing a business">Unit 2: Establishing a business</option>
+            <option value="Unit 3: Managing a business">Unit 3: Managing a business</option>
+            <option value="Unit 4: Transforming a business">Unit 4: Transforming a business</option>
+          </select>
+        </div>
+        <div class="field" style="flex:1;">
+          <label>Area of Study</label>
+          <select id="braos">
+            <option value="Area of Study 1">Area of Study 1</option>
+            <option value="Area of Study 2">Area of Study 2</option>
+            <option value="Area of Study 3">Area of Study 3</option>
+            <option value="The whole unit">The whole unit</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Paper / assessment title</label>
+        <input type="text" id="brtitle" placeholder="e.g. SAC 2: Managing a Business">
+      </div>
+      <div class="hw-row">
+        <div class="field" style="flex:1;">
+          <label>Date</label>
+          <input type="text" id="brdate" placeholder="e.g. 15 August">
+        </div>
+        <div class="field" style="flex:1;">
+          <label>Total marks</label>
+          <input type="text" id="brmarks" placeholder="e.g. 50">
+        </div>
+      </div>
+      <div class="field">
+        <label>Sections / components</label>
+        <input type="text" id="brsections" placeholder="e.g. Section A: short answer (20), Section B: case study (30)">
+      </div>
+      <div class="field">
+        <label>Anything specific to flag (optional)</label>
+        <input type="text" id="brnotes" placeholder="e.g. focus on management styles and skills">
+      </div>
+      <button class="btn btn-primary" onclick="runBriefing()"><i class="ti ti-sparkles"></i> Prepare briefing notes</button>
+      <div id="briefout" class="tool-out"></div>
+    </div>
+  </div>
+
+  </div><!-- /adminbody -->
+</div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <a class="brand" onclick="show('home')"><svg class="logo"><use href="#bear"/></svg><span><b>MiniJJ</b><small>Business Management</small></span></a>
+      <p>A teaching aid for VCE Business Management. MiniJJ answers from the resources and rules you provide.</p>
+    </div>
+  </div>
+  <div class="foot-bot">A study aid for VCE Business Management · MiniJJ follows your teacher’s training</div>
+</footer>
+
+<script>
+/* ============================================================
+   STORAGE — all training persists in this browser (localStorage)
+   ============================================================ */
+var DEFAULT_PERSONA =
+"You are MiniJJ, a warm, encouraging study buddy for students studying VCE Business Management (Victorian Certificate of Education, Australia). "+
+"You help with the Units 1-4 course. Be friendly and clear, use simple language, and break ideas into steps. "+
+"Always ground your teaching in the VCAA Business Management study design and the teacher's resources provided below. "+
+"When a student asks something off-topic, gently steer back to Business Management. Keep answers focused and not too long. Use occasional light emoji like 🐻.";
+
+var store = {
+  persona: localStorage.getItem('bm_persona') || DEFAULT_PERSONA,
+  knowledge: localStorage.getItem('bm_knowledge') || "",
+  corrections: JSON.parse(localStorage.getItem('bm_corrections')||"[]"),
+  docs: JSON.parse(localStorage.getItem('bm_docs')||"[]"),
+  flags: JSON.parse(localStorage.getItem('bm_flags')||'{"marks":true,"onsyl":true,"guide":true,"aus":true,"websearch":false}'),
+  key: localStorage.getItem('bm_key') || "",
+  backend: localStorage.getItem('bm_backend') || "",
+  classpw: sessionStorage.getItem('bm_classpw') || ""
+};
+if(typeof store.flags.websearch === 'undefined') store.flags.websearch = false;
+var qCount = 0;
+
+/* ============================================================
+   NAV
+   ============================================================ */
+var ADMIN_PASSWORD = "mlcbusman";
+var adminUnlocked = false;
+var userRole = "";
+
+function chooseRole(role){
+  userRole = role;
+  document.getElementById('topnav').style.display='block';
+  if(role==='student'){
+    document.getElementById('navchat').style.display='';
+    document.getElementById('navteacher').style.display='none';
+    show('home');
+    // If a secure backend is set, students enter the class password once per session.
+    if(store.backend && !store.classpw){ askClassPassword(); }
+  } else {
+    document.getElementById('navchat').style.display='none';
+    document.getElementById('navteacher').style.display='';
+    show('teacher');
+  }
+}
+function askClassPassword(){
+  var body=document.getElementById('chatbody');
+  var picker=document.getElementById('focuspicker'); // place gate above focus picker if present
+  var w=document.createElement('div'); w.className='msg b'; w.id='classpwgate';
+  w.innerHTML='<div class="who"><svg><use href="#bear"/></svg> MiniJJ</div><div class="body">Welcome! 🐻 Please enter today\u2019s <b>class password</b> to start.'+
+    '<div class="quizpick"><input id="classpwin" type="password" class="qp-topic" placeholder="Class password" onkeydown="if(event.key===\'Enter\')submitClassPassword()"><button class="qp-btn" onclick="submitClassPassword()">Enter</button></div>'+
+    '<div id="classpwerr" style="color:var(--coral);font-size:13px;font-weight:700;margin-top:8px;display:none;">That didn\u2019t work — try again.</div></div>';
+  if(body.firstChild) body.insertBefore(w, body.firstChild); else body.appendChild(w);
+  setTimeout(function(){ var i=document.getElementById('classpwin'); if(i) i.focus(); },200);
+}
+function submitClassPassword(){
+  var v=(document.getElementById('classpwin')||{}).value||'';
+  if(!v.trim()) return;
+  store.classpw=v.trim();
+  sessionStorage.setItem('bm_classpw', store.classpw);
+  // quick validation ping to the backend
+  var ep=miniJJendpoint();
+  fetch(ep.url,{method:"POST",headers:ep.headers,body:JSON.stringify({model:"claude-haiku-4-5-20251001",max_tokens:8,messages:[{role:"user",content:"ping"}]})})
+   .then(function(r){
+     if(r.status===401){ store.classpw=''; sessionStorage.removeItem('bm_classpw'); var e=document.getElementById('classpwerr'); if(e)e.style.display='block'; var i=document.getElementById('classpwin'); if(i){i.value='';i.focus();} return; }
+     var g=document.getElementById('classpwgate'); if(g) g.remove(); // success (or limit msg) — let them in
+   }).catch(function(){ var g=document.getElementById('classpwgate'); if(g) g.remove(); });
+}
+function goRole(){
+  document.getElementById('topnav').style.display='none';
+  document.querySelectorAll('section').forEach(function(s){s.classList.remove('active')});
+  document.getElementById('rolegate').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function show(id){
+  document.querySelectorAll('section').forEach(function(s){s.classList.remove('active')});
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='teacher'){
+    if(adminUnlocked){
+      document.getElementById('adminlock').style.display='none';
+      document.getElementById('adminbody').style.display='block';
+      renderAdmin();
+    } else {
+      document.getElementById('adminlock').style.display='flex';
+      document.getElementById('adminbody').style.display='none';
+      var pw=document.getElementById('adminpw'); pw.value=''; setTimeout(function(){pw.focus()},200);
+    }
+  }
+}
+function tryUnlock(){
+  var val=document.getElementById('adminpw').value;
+  if(val===ADMIN_PASSWORD){
+    adminUnlocked=true;
+    document.getElementById('lockerr').textContent='';
+    document.getElementById('adminlock').style.display='none';
+    document.getElementById('adminbody').style.display='block';
+    renderAdmin();
+  } else {
+    document.getElementById('lockerr').textContent='Hmm, that password isn\u2019t right. Try again.';
+    document.getElementById('adminpw').value='';
+    document.getElementById('adminpw').focus();
+  }
+}
+function scrollToId(id){setTimeout(function(){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})},60);}
+
+/* ============================================================
+   ADMIN RENDER + SAVE
+   ============================================================ */
+function renderAdmin(){
+  document.getElementById('persona').value = store.persona;
+  document.getElementById('knowledge').value = store.knowledge;
+  document.getElementById('apikey').value = store.key;
+  var bu=document.getElementById('backendurl'); if(bu) bu.value = store.backend;
+  document.querySelectorAll('.sw[data-k]').forEach(function(sw){
+    if(store.flags[sw.dataset.k]) sw.classList.add('on'); else sw.classList.remove('on');
+  });
+  renderDocs(); renderCorrections(); updateStats();
+}
+function updateStats(){
+  document.getElementById('st-docs').textContent = store.docs.length + store.corrections.length;
+  document.getElementById('st-q').textContent = qCount;
+  document.getElementById('st-conn').textContent = (store.key||store.backend) ? 'On' : 'Off';
+}
+function flash(id){var e=document.getElementById(id);e.classList.add('show');setTimeout(function(){e.classList.remove('show')},1800);}
+
+function saveKey(){
+  store.key = document.getElementById('apikey').value.trim();
+  localStorage.setItem('bm_key', store.key);
+  flash('keyflash'); updateStats(); checkConn();
+}
+function saveBackend(){
+  store.backend = document.getElementById('backendurl').value.trim().replace(/\/+$/,'');
+  localStorage.setItem('bm_backend', store.backend);
+  flash('backendflash'); updateStats(); checkConn();
+}
+function saveTraining(){
+  store.persona = document.getElementById('persona').value;
+  store.knowledge = document.getElementById('knowledge').value;
+  document.querySelectorAll('.sw[data-k]').forEach(function(sw){ store.flags[sw.dataset.k] = sw.classList.contains('on'); });
+  localStorage.setItem('bm_persona', store.persona);
+  localStorage.setItem('bm_knowledge', store.knowledge);
+  localStorage.setItem('bm_flags', JSON.stringify(store.flags));
+  flash('persflash'); flash('kbflash');
+}
+function addCorrection(){
+  var v = document.getElementById('correction').value.trim();
+  if(!v) return;
+  store.corrections.push(v);
+  localStorage.setItem('bm_corrections', JSON.stringify(store.corrections));
+  document.getElementById('correction').value='';
+  flash('corrflash'); renderCorrections(); updateStats();
+}
+function renderCorrections(){
+  var c=document.getElementById('corrlist'); c.innerHTML='';
+  store.corrections.forEach(function(t,i){
+    var d=document.createElement('div'); d.className='doc';
+    d.innerHTML='<div class="fic"><i class="ti ti-message-check"></i></div><div class="meta"><b>Correction '+(i+1)+'</b><span>'+escapeHtml(t).slice(0,90)+'</span></div><button class="del" onclick="delCorrection('+i+')"><i class="ti ti-trash"></i></button>';
+    c.appendChild(d);
+  });
+}
+function delCorrection(i){store.corrections.splice(i,1);localStorage.setItem('bm_corrections',JSON.stringify(store.corrections));renderCorrections();updateStats();}
+function addFile(input){
+  var f=input.files[0]; if(!f) return;
+  var isPdf = f.type==='application/pdf' || /\.pdf$/i.test(f.name);
+  if(isPdf){
+    var pr=new FileReader();
+    pr.onload=function(){
+      var typed = new Uint8Array(pr.result);
+      if(!window.pdfjsLib){ alert("PDF reader still loading — try again in a moment."); return; }
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      pdfjsLib.getDocument({data:typed}).promise.then(function(pdf){
+        var pages=[], n=pdf.numPages, done=0;
+        for(var p=1;p<=n;p++){
+          (function(pg){
+            pdf.getPage(pg).then(function(page){
+              return page.getTextContent();
+            }).then(function(tc){
+              pages[pg-1] = tc.items.map(function(it){return it.str;}).join(' ');
+              done++;
+              if(done===n){
+                var text = pages.join('\n');
+                store.docs.push({name:f.name,size:f.size});
+                store.knowledge += "\n\n=== "+f.name+" ===\n"+text;
+                localStorage.setItem('bm_docs',JSON.stringify(store.docs));
+                localStorage.setItem('bm_knowledge',store.knowledge);
+                document.getElementById('knowledge').value=store.knowledge;
+                renderDocs(); updateStats(); flash('kbflash');
+              }
+            });
+          })(p);
+        }
+      }).catch(function(){ alert("Couldn't read that PDF. If it's a scanned image, the text can't be extracted automatically."); });
+    };
+    pr.readAsArrayBuffer(f);
+  } else {
+    var r=new FileReader();
+    r.onload=function(){
+      store.docs.push({name:f.name,size:f.size});
+      store.knowledge += "\n\n=== "+f.name+" ===\n"+r.result;
+      localStorage.setItem('bm_docs',JSON.stringify(store.docs));
+      localStorage.setItem('bm_knowledge',store.knowledge);
+      document.getElementById('knowledge').value=store.knowledge;
+      renderDocs(); updateStats(); flash('kbflash');
+    };
+    r.readAsText(f);
+  }
+}
+function renderDocs(){
+  var c=document.getElementById('doclist'); c.innerHTML='';
+  store.docs.forEach(function(d,i){
+    var el=document.createElement('div'); el.className='doc';
+    el.innerHTML='<div class="fic"><i class="ti ti-file-text"></i></div><div class="meta"><b>'+escapeHtml(d.name)+'</b><span>'+(d.size/1024|0)+' KB · added to knowledge base</span></div><button class="del" onclick="delDoc('+i+')"><i class="ti ti-trash"></i></button>';
+    c.appendChild(el);
+  });
+}
+function delDoc(i){store.docs.splice(i,1);localStorage.setItem('bm_docs',JSON.stringify(store.docs));renderDocs();updateStats();}
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+/* Lightweight markdown renderer: headings, bold, bullets, numbered lists, tables, line breaks */
+function renderMarkdown(src){
+  var lines = src.replace(/\r/g,'').split('\n');
+  var html = '', i = 0;
+  function inline(t){
+    t = escapeHtml(t);
+    t = t.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+    t = t.replace(/(^|[^*])\*([^*]+)\*/g,'$1<em>$2</em>');
+    t = t.replace(/`([^`]+)`/g,'<code>$1</code>');
+    return t;
+  }
+  while(i < lines.length){
+    var line = lines[i];
+
+    // Table block: a line with | followed by a |---| separator
+    if(/\|/.test(line) && i+1 < lines.length && /^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i+1]) && /-/.test(lines[i+1])){
+      var header = line.split('|').map(function(c){return c.trim();}).filter(function(c,idx,arr){return !(idx===0&&c==='')&&!(idx===arr.length-1&&c==='');});
+      i += 2;
+      var rows = [];
+      while(i < lines.length && /\|/.test(lines[i])){
+        var cells = lines[i].split('|').map(function(c){return c.trim();}).filter(function(c,idx,arr){return !(idx===0&&c==='')&&!(idx===arr.length-1&&c==='');});
+        rows.push(cells); i++;
+      }
+      html += '<table class="md-table"><thead><tr>';
+      header.forEach(function(h){ html += '<th>'+inline(h)+'</th>'; });
+      html += '</tr></thead><tbody>';
+      rows.forEach(function(r){ html += '<tr>'; r.forEach(function(c){ html += '<td>'+inline(c)+'</td>'; }); html += '</tr>'; });
+      html += '</tbody></table>';
+      continue;
+    }
+
+    // Heading
+    var h = line.match(/^(#{1,4})\s+(.*)$/);
+    if(h){ var lvl = Math.min(h[1].length+2,5); html += '<h'+lvl+' class="md-h">'+inline(h[2])+'</h'+lvl+'>'; i++; continue; }
+
+    // Unordered list
+    if(/^\s*[-*+]\s+/.test(line)){
+      html += '<ul class="md-ul">';
+      while(i < lines.length && /^\s*[-*+]\s+/.test(lines[i])){
+        html += '<li>'+inline(lines[i].replace(/^\s*[-*+]\s+/,''))+'</li>'; i++;
+      }
+      html += '</ul>'; continue;
+    }
+    // Ordered list
+    if(/^\s*\d+[.)]\s+/.test(line)){
+      html += '<ol class="md-ol">';
+      while(i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])){
+        html += '<li>'+inline(lines[i].replace(/^\s*\d+[.)]\s+/,''))+'</li>'; i++;
+      }
+      html += '</ol>'; continue;
+    }
+    // Blank line
+    if(/^\s*$/.test(line)){ html += ''; i++; continue; }
+    // Paragraph (gather consecutive non-empty, non-structural lines)
+    var para = [];
+    while(i < lines.length && !/^\s*$/.test(lines[i]) && !/^\s*[-*+]\s+/.test(lines[i]) && !/^\s*\d+[.)]\s+/.test(lines[i]) && !/^#{1,4}\s+/.test(lines[i]) && !(/\|/.test(lines[i]) && i+1<lines.length && /^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i+1]))){
+      para.push(lines[i]); i++;
+    }
+    if(para.length) html += '<p>'+para.map(inline).join('<br>')+'</p>';
+  }
+  return html;
+}
+
+/* ============================================================
+   BUILD SYSTEM PROMPT FROM TRAINING
+   ============================================================ */
+function buildSystem(){
+  var f=store.flags, parts=[store.persona];
+  parts.push("\n\nBEHAVIOUR RULES:");
+  parts.push(f.marks ? "- When marking work, give a mark estimate (e.g. 4/6) plus what's needed to improve." : "- When marking work, give rubric feedback only — do NOT state a numeric mark.");
+  parts.push(f.onsyl ? "- Stay strictly within the VCE Business Management study design. Politely decline unrelated questions." : "- You may answer broader questions if helpful.");
+  parts.push(f.guide ? "- Prefer to guide students with hints and questions rather than handing over full answers immediately." : "- Give direct, complete answers.");
+  parts.push(f.aus ? "- Use Australian spelling and Australian business examples." : "");
+  if(f.websearch){
+    parts.push("- You can search the web when it helps. Always treat the teacher's resources below as the primary source of truth; use web search only to supplement, add current real-world examples, or fill gaps the resources don't cover. When you use information from the web, weave it in naturally and mention it came from an online source.");
+  }
+  parts.push("\n\nWHEN WRITING PRACTICE QUESTIONS (for downloadable sheets, quizzes, or in chat), format each question exactly like this so it prints cleanly:");
+  parts.push("- Start with the question number, e.g. 'Question 1'.");
+  parts.push("- On the same line, in brackets, include: the type (Short answer) or (Case study), the marks e.g. (4 marks), AND a difficulty label — one of (Basic), (Moderate), or (Challenging). Example: 'Question 1 (Case study) (6 marks) (Challenging)'.");
+  parts.push("- If a question is taken from or closely based on a past exam/paper, add a source label in square brackets at the END of the question text, e.g. '[Source: VCAA 2022 Exam, Section A]'. Always name the year, the exam/paper, and the organisation (e.g. VCAA). NEVER invent a source — only cite a source if you are genuinely drawing on a real past paper; if you wrote the question yourself, add '[Original question]'.");
+  parts.push("- Then the question text.");
+  parts.push("- For case study questions, include a short scenario first, then the question.");
+  parts.push("- Leave blank answer lines: exactly 4 lines per mark (so a 4-mark question has 16 blank lines). Write each blank line as a row of underscores: '________________________________________'.");
+  parts.push("- When quizzing a student in chat, also state the difficulty so they know how challenging it is, and the source if it's from a past paper.");
+  parts.push("- Do not use arrow symbols, bullet characters, em-dashes or emoji inside questions or answer sheets — use plain words and hyphens, so the PDF prints cleanly.");
+  parts.push("\n\nMARKING FORMAT (IMPORTANT): When you are marking or giving feedback on a student's written answer, respond ONLY with a block in exactly this structure (no text before or after it):");
+  parts.push("[[MARK]]");
+  parts.push((f.marks? "SCORE: <marks awarded>/<total>" : "SCORE: hidden") );
+  parts.push("VERDICT: <one short encouraging sentence>");
+  parts.push("CRITERIA:");
+  parts.push("✓ | <criterion the student met> | <marks like 1/1>");
+  parts.push("~ | <criterion partly met> | <marks like 1/2>");
+  parts.push("✗ | <criterion missed> | <marks like 0/2>");
+  parts.push("IMPROVE: <the single most important thing to do to gain more marks, 1-2 sentences. If guiding, phrase as a hint.>");
+  parts.push("[[/MARK]]");
+  parts.push("Use ✓ for fully met, ~ for partly met, ✗ for not met. Include one CRITERIA line per rubric point. For all other (non-marking) replies, write normally using markdown (use bullet points and tables where helpful).");
+
+  parts.push("\n\nINTERACTIVE QUIZ FORMAT: When a student asks you to quiz them, choose the most suitable type and respond ONLY with a quiz block (no other text). You may use either or both types.");
+  parts.push("Multiple choice — one block per question:");
+  parts.push("[[MCQ]]");
+  parts.push("Q: <the question>");
+  parts.push("* <wrong option>");
+  parts.push("= <correct option (mark the correct one with =)>");
+  parts.push("* <wrong option>");
+  parts.push("* <wrong option>");
+  parts.push("WHY: <one short sentence explaining the correct answer>");
+  parts.push("[[/MCQ]]");
+  parts.push("Term/definition matching (Quizlet-style) — one block with several pairs:");
+  parts.push("[[MATCH]]");
+  parts.push("<term> :: <its definition>");
+  parts.push("<term> :: <its definition>");
+  parts.push("[[/MATCH]]");
+  parts.push("Give 3-5 MCQs, or 4-6 match pairs. Keep options short. You can send several [[MCQ]] blocks in a row for a multi-question quiz.");
+  parts.push("Fill in the blank — sentence with a missing key term the student types:");
+  parts.push("[[FILL]]");
+  parts.push("S: <sentence with ___ where the key term goes>");
+  parts.push("A: <the correct term>");
+  parts.push("ACCEPT: <optional comma-separated alternative acceptable answers>");
+  parts.push("WHY: <one short sentence of explanation>");
+  parts.push("[[/FILL]]");
+  parts.push("True or False — a statement to judge:");
+  parts.push("[[TF]]");
+  parts.push("S: <a statement that is either true or false>");
+  parts.push("A: <True or False>");
+  parts.push("WHY: <one short sentence explaining why>");
+  parts.push("[[/TF]]");
+  parts.push("Ordering — put steps/stages into the correct sequence:");
+  parts.push("[[ORDER]]");
+  parts.push("Q: <what to put in order, e.g. 'Order the stages of the operations process'>");
+  parts.push("1. <first item in correct order>");
+  parts.push("2. <second item in correct order>");
+  parts.push("3. <third item in correct order>");
+  parts.push("[[/ORDER]]");
+  parts.push("Short answer with model — a quick prompt the student types, then compares to a model:");
+  parts.push("[[SHORT]]");
+  parts.push("Q: <a short-answer question>");
+  parts.push("MODEL: <a concise model answer to compare against>");
+  parts.push("[[/SHORT]]");
+  parts.push("CHOOSING A TYPE: use whatever suits the content, and feel free to MIX types within one quiz for variety (e.g. a couple of MCQs, a fill-in, a true/false). Don't always default to the same type. Multiple blocks of any kinds can be sent together.");
+
+  parts.push("\n\nCASE STUDY TRAINER FORMAT: When teaching a student to link theory to a case study, present a stimulus they can interact with. Respond ONLY with this block:");
+  parts.push("[[CASE]]");
+  parts.push("TITLE: <short business scenario title>");
+  parts.push("TEXT: <a 4-6 sentence case study. Wrap the KEY phrases a student should identify in double braces, e.g. {{falling profit margins}} or {{low staff morale}}. Wrap 3-6 key phrases.>");
+  parts.push("TASK: <what the student should find, e.g. 'Highlight the parts that signal a management problem you could analyse.'>");
+  parts.push("For each wrapped phrase, add a HINT line explaining why it matters and how to analyse/link it:");
+  parts.push("HINT: <exact wrapped phrase> | <why this is key, and how to link it to theory for a strong analysis>");
+  parts.push("Then add follow-up consolidation so the student practises building the link — but KEEP IT LIGHT: include only ONE or TWO follow-ups, and VARY which kind you use each time (don't always use the same ones). Pick from these, choosing whatever best fits the case:");
+  parts.push("(a) A multiple-choice question. The stem can vary: 'what should you do next to strengthen the link?', or 'which sentence is the strongest analysis?', or 'which theory best applies here?', or 'what is the likely effect on the business?'. Format:");
+  parts.push("PICKQ: <the question stem you chose>");
+  parts.push("PICK: * <option>");
+  parts.push("PICK: = <the best option (mark with =)>");
+  parts.push("PICK: * <option>");
+  parts.push("PICKWHY: <one sentence explaining the best option>");
+  parts.push("(b) A short open question with a model answer. Vary the ask: 'write one sentence linking X to a theory', or 'name the concept this connects to and why', or 'finish this analysis: ...'. Format:");
+  parts.push("OPENQ: <the open question>");
+  parts.push("OPENMODEL: <a model answer to compare against>");
+  parts.push("Use (a), or (b), or one of each — your choice, and mix it up between case studies so it feels fresh, not formulaic. Never include more than two follow-ups.");
+  parts.push("[[/CASE]]");
+
+  if(store.knowledge.trim()){
+    parts.push("\n\nTEACHER'S COURSE KNOWLEDGE & RUBRIC (your source of truth — prefer this over general knowledge):\n"+store.knowledge);
+  }
+  if(store.corrections.length){
+    parts.push("\n\nTEACHER CORRECTIONS (these OVERRIDE everything else — always follow):");
+    store.corrections.forEach(function(c,i){parts.push((i+1)+". "+c);});
+  }
+  if(typeof studentFocus !== 'undefined' && studentFocus){
+    parts.push("\n\nTHIS STUDENT'S FOCUS TODAY: "+studentFocus+". Gear your help, examples and follow-up questions toward this. If they drift, still help, but look for chances to build this skill.");
+  }
+  return parts.join("\n");
+}
+
+/* Detect & render a [[MARK]] block as a structured rubric card */
+function renderReply(txt){
+  // Interactive blocks first
+  if(/\[\[MCQ\]\]|\[\[MATCH\]\]|\[\[FILL\]\]|\[\[TF\]\]|\[\[ORDER\]\]|\[\[SHORT\]\]/.test(txt)) return renderQuiz(txt);
+  if(/\[\[CASE\]\]/.test(txt)) return renderCase(txt);
+  var m = txt.match(/\[\[MARK\]\]([\s\S]*?)\[\[\/MARK\]\]/);
+  if(!m) return renderMarkdown(txt);
+  var block = m[1];
+  var score = (block.match(/SCORE:\s*(.+)/)||[])[1] || '';
+  var verdict = (block.match(/VERDICT:\s*(.+)/)||[])[1] || '';
+  var improve = (block.match(/IMPROVE:\s*([\s\S]+?)(?:\n[A-Z]+:|$)/)||[])[1] || '';
+  var crit = [];
+  var cm = block.match(/CRITERIA:\s*([\s\S]*?)(?:\nIMPROVE:|$)/);
+  if(cm){
+    cm[1].split('\n').forEach(function(l){
+      var p = l.split('|').map(function(x){return x.trim();});
+      if(p.length>=2 && (p[0]==='✓'||p[0]==='~'||p[0]==='✗')) crit.push(p);
+    });
+  }
+  var showScore = score && score.toLowerCase()!=='hidden';
+  var html = '<div class="markcard">';
+  html += '<div class="mark-top">';
+  if(showScore){
+    html += '<div class="mark-score"><b>'+escapeHtml(score)+'</b><span>estimate</span></div>';
+  }
+  html += '<div class="mark-verdict">'+escapeHtml(verdict)+'</div></div>';
+  if(crit.length){
+    html += '<div class="mark-crit">';
+    crit.forEach(function(c){
+      var icon = c[0]==='✓'?'<span class="ci ok">✓</span>':c[0]==='~'?'<span class="ci half">~</span>':'<span class="ci no">✗</span>';
+      html += '<div class="crow">'+icon+'<span class="ctxt">'+escapeHtml(c[1])+'</span>'+(c[2]?'<span class="cmk">'+escapeHtml(c[2])+'</span>':'')+'</div>';
+    });
+    html += '</div>';
+  }
+  if(improve){
+    html += '<div class="mark-improve"><b>💡 To gain more marks</b>'+escapeHtml(improve.trim())+'</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+/* ---- Interactive quiz renderer (MCQ, match, fill, true/false, order, short) ---- */
+var quizSeq = 0;
+function renderQuiz(txt){
+  // Walk blocks in the order MiniJJ sent them so mixed quizzes keep their sequence.
+  var blockRe = /\[\[(MCQ|MATCH|FILL|TF|ORDER|SHORT)\]\]([\s\S]*?)\[\[\/\1\]\]/g, b;
+  var html=''; var firstIdx=null;
+  while((b = blockRe.exec(txt))){
+    if(firstIdx===null) firstIdx=b.index;
+    var type=b[1], body=b[2];
+    if(type==='MCQ') html += renderMCQ(body);
+    else if(type==='MATCH') html += renderMatch(body);
+    else if(type==='FILL') html += renderFill(body);
+    else if(type==='TF') html += renderTF(body);
+    else if(type==='ORDER') html += renderOrder(body);
+    else if(type==='SHORT') html += renderShort(body);
+  }
+  var lead = (firstIdx!=null ? txt.slice(0,firstIdx) : txt).trim();
+  return (lead?('<div class="quiz-lead">'+renderMarkdown(lead)+'</div>'):'') + html;
+}
+function renderMCQ(body){
+  var q=(body.match(/Q:\s*(.+)/)||[])[1]||'Question';
+  var why=(body.match(/WHY:\s*(.+)/)||[])[1]||'';
+  var opts=[];
+  body.split('\n').forEach(function(l){ var t=l.trim();
+    if(/^=\s+/.test(t)) opts.push({t:t.replace(/^=\s+/,''),correct:true});
+    else if(/^\*\s+/.test(t)) opts.push({t:t.replace(/^\*\s+/,''),correct:false}); });
+  if(!opts.length) return '';
+  var id='mcq'+(quizSeq++);
+  var h='<div class="quizcard" id="'+id+'"><div class="quiz-tag">Multiple choice</div><div class="quiz-q">'+escapeHtml(q)+'</div><div class="quiz-opts">';
+  opts.forEach(function(o){ h+='<button class="quiz-opt" data-correct="'+(o.correct?'1':'0')+'" onclick="pickMCQ(this,\''+id+'\',\''+encodeURIComponent(why)+'\')">'+escapeHtml(o.t)+'</button>'; });
+  return h+'</div><div class="quiz-fb"></div></div>';
+}
+function renderMatch(body){
+  var pairs=[];
+  body.split('\n').forEach(function(l){ var p=l.split('::'); if(p.length>=2&&p[0].trim()) pairs.push({term:p[0].trim(),def:p.slice(1).join('::').trim()}); });
+  if(!pairs.length) return '';
+  var h='<div class="matchwrap"><div class="match-hint">🔄 Tap a card to flip it — check you know each definition.</div><div class="match-grid">';
+  pairs.forEach(function(pr){ h+='<div class="flipcard" onclick="this.classList.toggle(\'flipped\')"><div class="flip-inner"><div class="flip-front">'+escapeHtml(pr.term)+'</div><div class="flip-back">'+escapeHtml(pr.def)+'</div></div></div>'; });
+  return h+'</div></div>';
+}
+function renderFill(body){
+  var s=(body.match(/S:\s*(.+)/)||[])[1]||'';
+  var a=(body.match(/A:\s*(.+)/)||[])[1]||'';
+  var accept=(body.match(/ACCEPT:\s*(.+)/)||[])[1]||'';
+  var why=(body.match(/WHY:\s*(.+)/)||[])[1]||'';
+  if(!s||!a) return '';
+  var id='fill'+(quizSeq++);
+  fillStore[id]={a:a.trim(), accept:accept.split(',').map(function(x){return x.trim().toLowerCase();}).filter(Boolean), why:why};
+  var prompt=escapeHtml(s).replace(/_{2,}|\u2026|\.\.\./,'<span class="fill-gap">?</span>');
+  return '<div class="quizcard" id="'+id+'"><div class="quiz-tag">Fill in the blank</div><div class="quiz-q">'+prompt+'</div>'+
+    '<div class="fill-row"><input class="fill-input" id="'+id+'-in" placeholder="Type the missing word…" onkeydown="if(event.key===\'Enter\')checkFill(\''+id+'\')"><button class="dl-btn" onclick="checkFill(\''+id+'\')">Check</button></div>'+
+    '<div class="quiz-fb"></div></div>';
+}
+function renderTF(body){
+  var s=(body.match(/S:\s*(.+)/)||[])[1]||'';
+  var a=(body.match(/A:\s*(.+)/)||[])[1]||'';
+  var why=(body.match(/WHY:\s*(.+)/)||[])[1]||'';
+  if(!s||!a) return '';
+  var id='tf'+(quizSeq++);
+  tfStore[id]={a:/true/i.test(a), why:why};
+  return '<div class="quizcard" id="'+id+'"><div class="quiz-tag">True or false</div><div class="quiz-q">'+escapeHtml(s)+'</div>'+
+    '<div class="tf-row"><button class="tf-btn" data-v="true" onclick="pickTF(this,\''+id+'\')">✓ True</button><button class="tf-btn" data-v="false" onclick="pickTF(this,\''+id+'\')">✗ False</button></div>'+
+    '<div class="quiz-fb"></div></div>';
+}
+function renderOrder(body){
+  var q=(body.match(/Q:\s*(.+)/)||[])[1]||'Put these in order';
+  var items=[];
+  body.split('\n').forEach(function(l){ var m=l.match(/^\s*\d+[.)]\s*(.+)$/); if(m) items.push(m[1].trim()); });
+  if(items.length<2) return '';
+  var id='order'+(quizSeq++);
+  orderStore[id]={correct:items.slice()};
+  // shuffle for display
+  var shown=items.map(function(t,ix){return {t:t,ix:ix};});
+  for(var i=shown.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=shown[i];shown[i]=shown[j];shown[j]=tmp; }
+  var h='<div class="quizcard" id="'+id+'"><div class="quiz-tag">Put in order</div><div class="quiz-q">'+escapeHtml(q)+'</div><div class="order-hint">Tap items in the correct order:</div><div class="order-pool" id="'+id+'-pool">';
+  shown.forEach(function(o){ h+='<button class="order-item" data-ix="'+o.ix+'" onclick="pickOrder(this,\''+id+'\')">'+escapeHtml(o.t)+'</button>'; });
+  h+='</div><div class="order-seq" id="'+id+'-seq"></div><div class="quiz-fb"></div>';
+  h+='<button class="dl-btn" style="margin-top:10px;" onclick="checkOrder(\''+id+'\')">Check order</button></div>';
+  return h;
+}
+function renderShort(body){
+  var q=(body.match(/Q:\s*(.+)/)||[])[1]||'';
+  var model=(body.match(/MODEL:\s*([\s\S]+)/)||[])[1]||'';
+  if(!q) return '';
+  var id='short'+(quizSeq++);
+  shortStore[id]={model:model.trim()};
+  return '<div class="quizcard" id="'+id+'"><div class="quiz-tag">Short answer</div><div class="quiz-q">'+escapeHtml(q)+'</div>'+
+    '<textarea class="cf-box" id="'+id+'-in" placeholder="Write your answer…"></textarea>'+
+    '<button class="dl-btn" style="margin-top:8px;" onclick="showShort(\''+id+'\')"><i class="ti ti-eye"></i> Show a model answer</button>'+
+    '<div class="cf-model" id="'+id+'-model"></div></div>';
+}
+var fillStore={}, tfStore={}, orderStore={}, shortStore={};
+function checkFill(id){
+  var card=document.getElementById(id); if(card.dataset.done) return;
+  var inp=document.getElementById(id+'-in'); var val=(inp.value||'').trim().toLowerCase();
+  if(!val) return;
+  card.dataset.done='1'; inp.disabled=true;
+  var st=fillStore[id];
+  var ok = val===st.a.toLowerCase() || st.accept.indexOf(val)>=0;
+  inp.classList.add(ok?'right':'wrong');
+  var fb=card.querySelector('.quiz-fb');
+  fb.innerHTML=(ok?'<span class="fb-ok">✓ Correct!</span> ':'<span class="fb-no">Answer: <b>'+escapeHtml(st.a)+'</b>.</span> ')+escapeHtml(st.why||'');
+  fb.classList.add('show');
+}
+function pickTF(btn,id){
+  var card=document.getElementById(id); if(card.dataset.done) return; card.dataset.done='1';
+  var st=tfStore[id]; var chose = btn.dataset.v==='true';
+  card.querySelectorAll('.tf-btn').forEach(function(b){ b.classList.add('locked'); if((b.dataset.v==='true')===st.a) b.classList.add('correct'); });
+  if(chose!==st.a) btn.classList.add('wrong');
+  var fb=card.querySelector('.quiz-fb');
+  fb.innerHTML=(chose===st.a?'<span class="fb-ok">✓ Right.</span> ':'<span class="fb-no">Not quite — it\u2019s '+(st.a?'True':'False')+'.</span> ')+escapeHtml(st.why||'');
+  fb.classList.add('show');
+}
+function pickOrder(btn,id){
+  if(btn.classList.contains('chosen')) return;
+  btn.classList.add('chosen'); btn.disabled=true;
+  var seq=document.getElementById(id+'-seq');
+  var n=seq.querySelectorAll('.order-chip').length+1;
+  var chip=document.createElement('span'); chip.className='order-chip'; chip.dataset.ix=btn.dataset.ix;
+  chip.innerHTML='<b>'+n+'.</b> '+escapeHtml(btn.textContent);
+  seq.appendChild(chip);
+}
+function checkOrder(id){
+  var card=document.getElementById(id); if(card.dataset.done) return;
+  var seq=document.getElementById(id+'-seq'); var chips=seq.querySelectorAll('.order-chip');
+  var st=orderStore[id];
+  if(chips.length<st.correct.length){ var fb0=card.querySelector('.quiz-fb'); fb0.innerHTML='<span class="fb-no">Tap all the items first.</span>'; fb0.classList.add('show'); return; }
+  card.dataset.done='1';
+  var allRight=true;
+  chips.forEach(function(c,i){ var right=(parseInt(c.dataset.ix,10)===i); c.classList.add(right?'ok':'bad'); if(!right) allRight=false; });
+  var fb=card.querySelector('.quiz-fb');
+  if(allRight){ fb.innerHTML='<span class="fb-ok">✓ Perfect order!</span>'; }
+  else { fb.innerHTML='<span class="fb-no">Not quite.</span> The correct order is: '+st.correct.map(function(t,i){return (i+1)+'. '+escapeHtml(t);}).join('  '); }
+  fb.classList.add('show');
+}
+function showShort(id){
+  var el=document.getElementById(id+'-model');
+  el.innerHTML='<div class="cf-model-in"><b>Model answer:</b> '+escapeHtml(shortStore[id].model||'')+'</div>';
+  el.classList.add('show');
+}
+function pickMCQ(btn, id, whyEnc){
+  var card = document.getElementById(id);
+  if(card.dataset.done) return;
+  card.dataset.done='1';
+  var correct = btn.dataset.correct==='1';
+  card.querySelectorAll('.quiz-opt').forEach(function(b){
+    b.classList.add('locked');
+    if(b.dataset.correct==='1') b.classList.add('correct');
+  });
+  if(!correct) btn.classList.add('wrong');
+  var why = decodeURIComponent(whyEnc||'');
+  var fb = card.querySelector('.quiz-fb');
+  fb.innerHTML = (correct?'<span class="fb-ok">✓ Nice one!</span> ':'<span class="fb-no">Not quite.</span> ')+(why?escapeHtml(why):'');
+  fb.classList.add('show');
+}
+
+/* ---- Interactive case-study stimulus (student highlights, MiniJJ checks) ---- */
+var caseStore = {};
+function renderCase(txt){
+  var m = txt.match(/\[\[CASE\]\]([\s\S]*?)\[\[\/CASE\]\]/);
+  if(!m) return renderMarkdown(txt);
+  var body = m[1];
+  var title = (body.match(/TITLE:\s*(.+)/)||[])[1] || 'Case study';
+  var task = (body.match(/TASK:\s*(.+)/)||[])[1] || 'Highlight the key information you could analyse.';
+  var textRaw = (body.match(/TEXT:\s*([\s\S]*?)(?:\nTASK:|\nHINT:|$)/)||[])[1] || '';
+  var hints = {};
+  body.split('\n').forEach(function(l){
+    var hm = l.match(/^HINT:\s*(.+?)\s*\|\s*(.+)$/);
+    if(hm) hints[hm[1].trim().toLowerCase()] = hm[2].trim();
+  });
+  var id = 'case'+(quizSeq++);
+  // parse follow-up consolidation
+  var pickQ=(body.match(/PICKQ:\s*(.+)/)||[])[1]||'';
+  var pickWhy=(body.match(/PICKWHY:\s*(.+)/)||[])[1]||'';
+  var openQ=(body.match(/OPENQ:\s*(.+)/)||[])[1]||'';
+  var openModel=(body.match(/OPENMODEL:\s*(.+)/)||[])[1]||'';
+  var picks=[];
+  body.split('\n').forEach(function(l){
+    var pm=l.match(/^PICK:\s*([*=])\s*(.+)$/);
+    if(pm) picks.push({t:pm[2].trim(), correct:pm[1]==='='});
+  });
+  caseStore[id] = {hints:hints, found:{}, total:0, pickQ:pickQ, pickWhy:pickWhy, picks:picks, openQ:openQ, openModel:openModel};
+  // build clickable text: split into {{key}} spans and plain words
+  var html = '<div class="casecard" id="'+id+'"><div class="case-title">📋 '+escapeHtml(title)+'</div>';
+  html += '<div class="case-task">'+escapeHtml(task)+'</div>';
+  html += '<div class="case-text">';
+  var parts = textRaw.trim().split(/(\{\{[^}]+\}\})/);
+  var keyIdx=0;
+  parts.forEach(function(p){
+    var km = p.match(/^\{\{([^}]+)\}\}$/);
+    if(km){
+      var phrase=km[1];
+      caseStore[id].total++;
+      html += '<span class="case-key" data-phrase="'+encodeURIComponent(phrase.toLowerCase())+'" onclick="pickKey(this,\''+id+'\')">'+escapeHtml(phrase)+'</span>';
+    } else if(p.trim()){
+      html += '<span class="case-plain" onclick="missKey(this)">'+escapeHtml(p)+'</span>';
+    }
+  });
+  html += '</div>';
+  html += '<div class="case-actions"><button class="dl-btn" onclick="checkCase(\''+id+'\')"><i class="ti ti-checks"></i> Check my highlights</button> <span class="case-progress" id="'+id+'-prog"></span></div>';
+  html += '<div class="case-feedback" id="'+id+'-fb"></div></div>';
+  return html;
+}
+function pickKey(span, id){
+  span.classList.toggle('picked');
+  var ph = decodeURIComponent(span.dataset.phrase);
+  var st = caseStore[id];
+  if(span.classList.contains('picked')) st.found[ph]=true; else delete st.found[ph];
+  document.getElementById(id+'-prog').textContent = Object.keys(st.found).length+' selected';
+}
+function missKey(span){
+  // brief shake to show this wasn't a key part (only after a check it's clearer; gentle here)
+  span.classList.add('miss'); setTimeout(function(){span.classList.remove('miss');},500);
+}
+function checkCase(id){
+  var st = caseStore[id];
+  var card = document.getElementById(id);
+  var keys = card.querySelectorAll('.case-key');
+  var correct=0;
+  keys.forEach(function(k){
+    var ph = decodeURIComponent(k.dataset.phrase);
+    if(st.found[ph]){ k.classList.add('hit'); correct++; }
+    else { k.classList.add('missed'); }
+  });
+  var fb = document.getElementById(id+'-fb');
+  var html = '<div class="case-result">You found <b>'+correct+'</b> of <b>'+st.total+'</b> key parts. Here\u2019s how to analyse each one:</div>';
+  keys.forEach(function(k){
+    var ph = decodeURIComponent(k.dataset.phrase);
+    var hint = st.hints[ph] || '';
+    var got = !!st.found[ph];
+    html += '<div class="case-hint '+(got?'got':'miss')+'"><span class="ch-badge">'+(got?'✓':'•')+'</span><div><b>'+escapeHtml(k.textContent)+'</b><br>'+escapeHtml(hint)+'</div></div>';
+  });
+  // follow-up consolidation
+  if(st.picks && st.picks.length){
+    html += '<div class="case-follow"><div class="cf-title">🔗 Make a stronger link</div>';
+    html += '<div class="cf-q">'+escapeHtml(st.pickQ||'What would make the strongest case-study link?')+'</div><div class="cf-opts">';
+    st.picks.forEach(function(o){
+      html += '<button class="cf-opt" data-correct="'+(o.correct?'1':'0')+'" onclick="pickFollow(this,\''+id+'\')">'+escapeHtml(o.t)+'</button>';
+    });
+    html += '</div><div class="cf-fb" id="'+id+'-cffb"></div></div>';
+  }
+  if(st.openQ){
+    html += '<div class="case-follow"><div class="cf-title">✍️ Your turn — write the link</div>';
+    html += '<div class="cf-q">'+escapeHtml(st.openQ)+'</div>';
+    html += '<textarea class="cf-box" id="'+id+'-open" placeholder="Write one sentence linking it to a theory or concept…"></textarea>';
+    html += '<button class="dl-btn" style="margin-top:8px;" onclick="revealModel(\''+id+'\')"><i class="ti ti-eye"></i> Show a model answer</button>';
+    html += '<div class="cf-model" id="'+id+'-model"></div></div>';
+  }
+  fb.innerHTML = html; fb.classList.add('show');
+  // lock highlighting now
+  keys.forEach(function(k){ k.onclick=null; k.style.cursor='default'; });
+  var chk=card.querySelector('.case-actions .dl-btn'); if(chk){ chk.disabled=true; chk.style.opacity=.6; }
+}
+function pickFollow(btn, id){
+  var wrap=btn.closest('.cf-opts'); if(wrap.dataset.done) return; wrap.dataset.done='1';
+  var st=caseStore[id];
+  wrap.querySelectorAll('.cf-opt').forEach(function(b){ b.classList.add('locked'); if(b.dataset.correct==='1') b.classList.add('correct'); });
+  if(btn.dataset.correct!=='1') btn.classList.add('wrong');
+  var fb=document.getElementById(id+'-cffb');
+  fb.innerHTML=(btn.dataset.correct==='1'?'<span class="fb-ok">✓ Exactly.</span> ':'<span class="fb-no">Not the strongest.</span> ')+escapeHtml(st.pickWhy||'');
+  fb.classList.add('show');
+}
+function revealModel(id){
+  var st=caseStore[id];
+  var el=document.getElementById(id+'-model');
+  el.innerHTML='<div class="cf-model-in"><b>Model answer:</b> '+escapeHtml(st.openModel||'')+'</div>';
+  el.classList.add('show');
+}
+
+/* ============================================================
+   CAPTURED-VIEW PDF — renders a styled HTML doc, then captures it
+   so the downloaded file looks just like the on-screen styling.
+   ============================================================ */
+function docCSS(){
+  return `
+  .pdfpage{width:794px;background:#fff;box-sizing:border-box;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;color:#19332a;padding-bottom:30px;}
+  .pdfpage .pd-header{background:#0f3d2e;color:#fff;padding:26px 40px;display:flex;align-items:center;gap:16px;}
+  .pdfpage .pd-bear{width:46px;height:46px;flex-shrink:0;}
+  .pdfpage .pd-header h1{font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:700;margin:0;}
+  .pdfpage .pd-header .pd-sub{font-size:12px;opacity:.85;margin-top:2px;}
+  .pdfpage .pd-header .pd-foot{font-size:10px;opacity:.6;margin-top:3px;letter-spacing:.04em;}
+  .pdfpage .pd-body{padding:34px 40px 44px;}
+  .pdfpage h2{font-family:Georgia,serif;font-size:20px;color:#0f3d2e;margin:0 0 16px;padding-bottom:8px;border-bottom:3px solid #d3f0e0;}
+  .pdfpage h3{font-size:15px;font-weight:700;color:#1b6b47;margin:20px 0 8px;}
+  .pdfpage p{font-size:13.5px;line-height:1.7;margin:0 0 10px;}
+  .pdfpage ul{list-style:none;padding:0;margin:0 0 12px;}
+  .pdfpage ul li{position:relative;padding-left:20px;font-size:13.5px;line-height:1.65;margin-bottom:6px;}
+  .pdfpage ul li::before{content:"";position:absolute;left:4px;top:8px;width:6px;height:6px;border-radius:50%;background:#2ba36b;}
+  .pdfpage ol{padding-left:22px;margin:0 0 12px;}
+  .pdfpage ol li{font-size:13.5px;line-height:1.65;margin-bottom:6px;}
+  .pdfpage strong{font-weight:700;}
+  .pdfpage table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:12px;border:1px solid #cfe3d7;border-radius:8px;overflow:hidden;}
+  .pdfpage th{background:#1f8a5b;color:#fff;text-align:left;padding:10px 12px;font-weight:700;font-size:11.5px;letter-spacing:.02em;}
+  .pdfpage td{padding:9px 12px;border-top:1px solid #dcebe2;vertical-align:top;line-height:1.55;}
+  .pdfpage tr:nth-child(even) td{background:#f3faf6;}
+  .pdfpage td:first-child{font-weight:700;color:#0f3d2e;white-space:nowrap;}
+  .pdfpage .pdq{margin:0 0 22px;}
+  .pdfpage .pdq-head{background:#eaf8f1;border-radius:9px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;}
+  .pdfpage .pdq-head .qn{font-family:Georgia,serif;font-weight:700;font-size:15px;color:#0f3d2e;}
+  .pdfpage .pdq-head .qmeta{font-size:11px;font-weight:700;color:#1f8a5b;display:flex;gap:7px;align-items:center;}
+  .pdfpage .qbadge{color:#fff;border-radius:9px;padding:2px 9px;font-size:10px;letter-spacing:.03em;}
+  .pdfpage .qsrc{font-size:10.5px;font-style:italic;color:#5f7d70;margin:6px 0 0;}
+  .pdfpage .qtext{font-size:13.5px;line-height:1.6;margin:8px 0 12px;}
+  .pdfpage .qline{border-bottom:1px solid #cddcd3;height:30px;}
+  `;
+}
+function bearSVGmarkup(){
+  return '<svg class="pd-bear" viewBox="0 0 100 100"><circle cx="26" cy="22" r="13" fill="#8a5a3b"/><circle cx="26" cy="22" r="7" fill="#a9744d"/><circle cx="74" cy="22" r="13" fill="#8a5a3b"/><circle cx="74" cy="22" r="7" fill="#a9744d"/><ellipse cx="50" cy="56" rx="33" ry="31" fill="#a9744d"/><ellipse cx="50" cy="64" rx="22" ry="19" fill="#e8d3b5"/><circle cx="38" cy="50" r="4.6" fill="#2b2018"/><circle cx="62" cy="50" r="4.6" fill="#2b2018"/><ellipse cx="50" cy="61" rx="6" ry="4.4" fill="#2b2018"/><circle cx="30" cy="60" r="4.5" fill="#f2a9a0" opacity=".55"/><circle cx="70" cy="60" r="4.5" fill="#f2a9a0" opacity=".55"/></svg>';
+}
+/* Build the styled HTML for a document, including question blocks. */
+/* Strip chatty filler so the PDF reads like a clean document, not a chat reply. */
+function cleanDocText(txt){
+  var lines=txt.replace(/\r/g,'').split('\n');
+  var out=[]; var started=false;
+  var chatty=/^(here('| i)s|sure|certainly|of course|great|perfect|absolutely|happy to|i('| ?ve| have) (created|made|prepared|put together|whipped up)|i hope|let me know|feel free|hope this helps|good luck|all the best|that('| i)s everything|enjoy|as requested|below is|here you go)\b/i;
+  for(var k=0;k<lines.length;k++){
+    var l=lines[k]; var t=l.trim();
+    // keep structural lines always
+    var structural=/^(#{1,4}\s|[-*+]\s|\d+[.)]\s|\|)/.test(t) || /^_{6,}$/.test(t) || /^\s*Question\s+\d+/i.test(t);
+    if(!started){
+      if(t==='') continue;
+      // skip a leading chatty sentence before the real content begins
+      if(!structural && chatty.test(t)) continue;
+      started=true;
+    }
+    // drop trailing chatty sign-offs anywhere
+    if(!structural && chatty.test(t)) continue;
+    out.push(l);
+  }
+  return out.join('\n').trim();
+}
+/* Render document body HTML from cleaned markdown (no header). */
+function renderDocBody(txt){
+  var body='';
+  var lines=txt.replace(/\r/g,'').split('\n');
+  var i=0;
+  function inline(s){
+    s=s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    s=s.replace(/\[ANSWER\]([\s\S]*?)\[\/ANSWER\]/g,'<span style="color:#c0392b;">$1</span>');
+    s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*]+)\*/g,'$1<em>$2</em>').replace(/`([^`]+)`/g,'$1');
+    return s;
+  }
+  while(i<lines.length){
+    var ln=lines[i];
+    if(/^\s*$/.test(ln)){ i++; continue; }
+    var qh=ln.match(/^\s*(?:\*\*)?\s*Question\s+(\d+)\b(.*)$/i);
+    if(qh){
+      var rest=qh[2].replace(/\*\*/g,'').trim().replace(/^[\s\-–—:]+/,'');
+      var diff='',src='';
+      var dm=rest.match(/\((Basic|Moderate|Challenging)\)/i); if(dm){ diff=dm[1]; rest=rest.replace(dm[0],'').trim(); }
+      var qtext=[],alines=0,j=i+1;
+      while(j<lines.length){
+        var nx=lines[j];
+        if(/^\s*(?:\*\*)?\s*Question\s+\d+\b/i.test(nx)) break;
+        if(/^_{6,}$/.test(nx.trim())) alines++;
+        else if(nx.trim()){
+          var sm=nx.match(/\[\s*(Source:[^\]]+|Original question)\s*\]/i);
+          if(sm){ src=sm[1].trim(); nx=nx.replace(sm[0],'').trim(); }
+          if(nx) qtext.push(nx.replace(/\*\*/g,'').replace(/[*`]/g,''));
+        }
+        j++;
+      }
+      var badge=''; if(diff){ var col=/challenging/i.test(diff)?'#e8765a':(/moderate/i.test(diff)?'#e9a23b':'#1f8a5b'); badge='<span class="qbadge" style="background:'+col+'">'+diff.toUpperCase()+'</span>'; }
+      body+='<div class="pdq"><div class="pdq-head"><span class="qn">Question '+qh[1]+'</span><span class="qmeta">'+inline(rest)+badge+'</span></div>';
+      if(src) body+='<div class="qsrc">'+inline(src)+'</div>';
+      body+='<div class="qtext">'+qtext.map(inline).join(' ')+'</div>';
+      for(var a=0;a<alines;a++) body+='<div class="qline"></div>';
+      body+='</div>';
+      i=j; continue;
+    }
+    if(/\|/.test(ln) && i+1<lines.length && /^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i+1]) && /-/.test(lines[i+1])){
+      var hr=ln.split('|').map(function(s){return s.trim();}).filter(function(s,ix,a){return !(ix===0&&s==='')&&!(ix===a.length-1&&s==='');});
+      i+=2; var rows=[];
+      while(i<lines.length && /\|/.test(lines[i])){ rows.push(lines[i].split('|').map(function(s){return s.trim();}).filter(function(s,ix,a){return !(ix===0&&s==='')&&!(ix===a.length-1&&s==='');})); i++; }
+      body+='<table><thead><tr>'+hr.map(function(h){return '<th>'+inline(h)+'</th>';}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+inline(c)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
+      continue;
+    }
+    var h=ln.match(/^(#{1,4})\s+(.*)$/);
+    if(h){ if(h[1].length<=1) body+='<h2>'+inline(h[2])+'</h2>'; else body+='<h3>'+inline(h[2])+'</h3>'; i++; continue; }
+    if(/^\s*[-*+]\s+/.test(ln)){
+      body+='<ul>';
+      while(i<lines.length && /^\s*[-*+]\s+/.test(lines[i])){ body+='<li>'+inline(lines[i].replace(/^\s*[-*+]\s+/,''))+'</li>'; i++; }
+      body+='</ul>'; continue;
+    }
+    if(/^\s*\d+[.)]\s+/.test(ln)){
+      body+='<ol>';
+      while(i<lines.length && /^\s*\d+[.)]\s+/.test(lines[i])){ body+='<li>'+inline(lines[i].replace(/^\s*\d+[.)]\s+/,''))+'</li>'; i++; }
+      body+='</ol>'; continue;
+    }
+    body+='<p>'+inline(ln)+'</p>'; i++;
+  }
+  return body;
+}
+/* Split cleaned text into topic sections; return one HTML 'page' per topic. */
+function buildDocPages(txt, kind){
+  var titles={summary:['My Study Sheet','Personalised revision'],answers:['Answer & Marking Guide','For the teacher'],briefing:['Study Briefing','What to revise'],notes:['Question Sheet','VCE Business Management']};
+  var t=titles[kind]||titles.notes;
+  var clean=cleanDocText(txt);
+  var lines=clean.split('\n');
+  var sections=[]; var cur={head:null, lines:[]}; var docTitle='';
+  function hasContent(c){ return c.head!==null || c.lines.join('').trim()!==''; }
+  var splitQuestions=(kind==='notes'); // question sheet: one question per page
+  lines.forEach(function(l){
+    var qm=splitQuestions && l.match(/^\s*(?:\*\*)?\s*Question\s+\d+\b/i);
+    var m=l.match(/^(#{1,2})\s+(.*)$/);
+    if(qm){
+      if(hasContent(cur)) sections.push(cur);
+      cur={head:null, lines:[l]};
+    } else if(m){
+      if(m[1].length===1 && !docTitle && sections.length===0 && cur.lines.join('').trim()===''){
+        docTitle=m[2]; return;
+      }
+      if(hasContent(cur)) sections.push(cur);
+      cur={head:m[2], lines:[]};
+    } else {
+      cur.lines.push(l);
+    }
+  });
+  if(hasContent(cur)) sections.push(cur);
+  if(!sections.length) sections=[{head:null, lines:lines}];
+  var headerHTML='<div class="pd-header">'+bearSVGmarkup()+'<div><h1>'+(docTitle||t[0])+'</h1><div class="pd-sub">'+t[1]+'</div><div class="pd-foot">MiniJJ · VCE Business Management</div></div></div>';
+  return sections.map(function(sec, idx){
+    var inner='';
+    if(idx===0) inner+=headerHTML;
+    inner+='<div class="pd-body">';
+    if(sec.head) inner+='<h2>'+sec.head.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</h2>';
+    inner+=renderDocBody(sec.lines.join('\n'));
+    inner+='</div>';
+    return '<div class="pdfpage">'+inner+'</div>';
+  });
+}
+function buildDocHTML(txt, kind){
+  // single-string fallback (used if needed)
+  return '<div class="pdfdoc">'+buildDocPages(txt, kind).join('')+'</div>';
+}
+function capturePDF(txt, kind){
+  if(!(window.html2canvas && window.jspdf && window.jspdf.jsPDF)){
+    alert("The PDF tool is still loading (or the internet is blocked). Please try again in a moment.");
+    return;
+  }
+  var pages=buildDocPages(txt, kind);
+  var wrap=document.createElement('div');
+  wrap.style.cssText='position:fixed;left:-9999px;top:0;';
+  var style=document.createElement('style'); style.textContent=docCSS();
+  wrap.appendChild(style);
+  wrap.insertAdjacentHTML('beforeend', '<div class="pdfdoc">'+pages.join('')+'</div>');
+  document.body.appendChild(wrap);
+  var nodes=wrap.querySelectorAll('.pdfpage');
+  var jsPDF=window.jspdf.jsPDF;
+  var pdf=new jsPDF({unit:'pt',format:'a4',compress:true});
+  var pw=pdf.internal.pageSize.getWidth(), ph=pdf.internal.pageSize.getHeight();
+  var idx=0;
+  function next(){
+    if(idx>=nodes.length){ pdf.save(({summary:'MiniJJ-study-sheet.pdf',answers:'MiniJJ-answer-guide.pdf',briefing:'MiniJJ-briefing.pdf',notes:'MiniJJ-questions.pdf'}[kind]||'MiniJJ.pdf')); document.body.removeChild(wrap); return; }
+    html2canvas(nodes[idx],{scale:2,backgroundColor:'#ffffff',useCORS:true}).then(function(canvas){
+      var imgW=pw, imgH=canvas.height*(pw/canvas.width);
+      var img=canvas.toDataURL('image/jpeg',0.85);
+      if(idx>0) pdf.addPage();
+      // if a single section is taller than one page (with small tolerance), slice it across pages
+      if(imgH<=ph+4){ pdf.addImage(img,'JPEG',0,0,imgW,imgH,undefined,'FAST'); }
+      else {
+        var pos=0,left=imgH,first=true;
+        while(left>2){ if(!first) pdf.addPage(); pdf.addImage(img,'JPEG',0,pos,imgW,imgH,undefined,'FAST'); left-=ph; pos-=ph; first=false; }
+      }
+      idx++; next();
+    }).catch(function(e){ document.body.removeChild(wrap); alert("Couldn't build the PDF: "+e.message); });
+  }
+  next();
+}
+
+/* ---- Word (.doc) export: a Word-compatible HTML file that opens natively in MS Word ---- */
+function wordCSS(){
+  return `
+  body{font-family:Arial,sans-serif;color:#19332a;font-size:11pt;}
+  h1{font-family:Georgia,serif;font-size:18pt;color:#0f3d2e;margin:0 0 2pt;}
+  .pd-sub{font-size:9pt;color:#1f8a5b;margin-bottom:2pt;}
+  .pd-foot{font-size:7.5pt;color:#888;margin-bottom:14pt;}
+  h2{font-family:Georgia,serif;font-size:15pt;color:#0f3d2e;border-bottom:2pt solid #2ba36b;padding-bottom:3pt;margin:14pt 0 8pt;}
+  h3{font-size:12pt;color:#1b6b47;margin:12pt 0 5pt;}
+  p{font-size:11pt;line-height:1.5;margin:0 0 7pt;}
+  ul,ol{margin:0 0 8pt 0;}
+  li{font-size:11pt;line-height:1.45;margin-bottom:3pt;}
+  strong{font-weight:bold;}
+  table{border-collapse:collapse;width:100%;margin:8pt 0 12pt;}
+  th{background:#1f8a5b;color:#fff;text-align:left;padding:6pt 8pt;font-size:9.5pt;border:0.5pt solid #1f8a5b;}
+  td{padding:5pt 8pt;border:0.5pt solid #cfe3d7;font-size:9.5pt;vertical-align:top;}
+  .qhead{background:#eaf8f1;padding:6pt 9pt;font-weight:bold;color:#0f3d2e;font-size:11.5pt;}
+  .qmeta{color:#1f8a5b;font-size:9pt;font-weight:bold;}
+  .qsrc{font-style:italic;color:#5f7d70;font-size:8.5pt;margin:3pt 0;}
+  .qline{border-bottom:0.5pt solid #b9ccc2;height:22pt;}
+  .ans-model{color:#c0392b;}
+  .pagebreak{page-break-before:always;}
+  `;
+}
+/* Build Word body HTML from markdown, with each Question on its own page (no splitting). */
+function buildWordBody(txt, kind){
+  var clean=cleanDocText(txt);
+  function inline(s){
+    s=s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    s=s.replace(/\[ANSWER\]([\s\S]*?)\[\/ANSWER\]/g,'<span style="color:#c0392b;">$1</span>');
+    s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*]+)\*/g,'$1<em>$2</em>').replace(/`([^`]+)`/g,'$1');
+    return s;
+  }
+  var lines=clean.split('\n'); var html=''; var i=0; var qSeen=0;
+  while(i<lines.length){
+    var ln=lines[i];
+    if(/^\s*$/.test(ln)){ i++; continue; }
+    var qh=ln.match(/^\s*(?:\*\*)?\s*Question\s+(\d+)\b(.*)$/i);
+    if(qh){
+      // each question starts on a new page (except the first)
+      qSeen++;
+      var rest=qh[2].replace(/\*\*/g,'').trim().replace(/^[\s\-–—:]+/,''); var src='';
+      var qtext=[],alines=0,j=i+1;
+      while(j<lines.length){
+        var nx=lines[j];
+        if(/^\s*(?:\*\*)?\s*Question\s+\d+\b/i.test(nx)) break;
+        if(/^_{6,}$/.test(nx.trim())) alines++;
+        else if(nx.trim()){ var sm=nx.match(/\[\s*(Source:[^\]]+|Original question)\s*\]/i); if(sm){src=sm[1].trim();nx=nx.replace(sm[0],'').trim();} if(nx) qtext.push(nx.replace(/\*\*/g,'').replace(/[*`]/g,'')); }
+        j++;
+      }
+      html+='<div'+(qSeen>1?' class="pagebreak"':'')+'>';
+      html+='<p class="qhead">Question '+qh[1]+' <span class="qmeta">'+inline(rest)+'</span></p>';
+      if(src) html+='<p class="qsrc">'+inline(src)+'</p>';
+      html+='<p>'+qtext.map(inline).join(' ')+'</p>';
+      for(var a=0;a<alines;a++) html+='<div class="qline"></div>';
+      html+='</div>';
+      i=j; continue;
+    }
+    // table
+    if(/\|/.test(ln) && i+1<lines.length && /^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i+1]) && /-/.test(lines[i+1])){
+      var hr=ln.split('|').map(function(s){return s.trim();}).filter(function(s,ix,a){return !(ix===0&&s==='')&&!(ix===a.length-1&&s==='');});
+      i+=2; var rows=[];
+      while(i<lines.length && /\|/.test(lines[i])){ rows.push(lines[i].split('|').map(function(s){return s.trim();}).filter(function(s,ix,a){return !(ix===0&&s==='')&&!(ix===a.length-1&&s==='');})); i++; }
+      html+='<table><tr>'+hr.map(function(h){return '<th>'+inline(h)+'</th>';}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+inline(c)+'</td>';}).join('')+'</tr>';}).join('')+'</table>';
+      continue;
+    }
+    var h=ln.match(/^(#{1,4})\s+(.*)$/);
+    if(h){ if(h[1].length<=1) html+='<h1>'+inline(h[2])+'</h1>'; else if(h[1].length===2) html+='<h2>'+inline(h[2])+'</h2>'; else html+='<h3>'+inline(h[2])+'</h3>'; i++; continue; }
+    if(/^\s*[-*+]\s+/.test(ln)){ html+='<ul>'; while(i<lines.length && /^\s*[-*+]\s+/.test(lines[i])){ html+='<li>'+inline(lines[i].replace(/^\s*[-*+]\s+/,''))+'</li>'; i++; } html+='</ul>'; continue; }
+    if(/^\s*\d+[.)]\s+/.test(ln)){ html+='<ol>'; while(i<lines.length && /^\s*\d+[.)]\s+/.test(lines[i])){ html+='<li>'+inline(lines[i].replace(/^\s*\d+[.)]\s+/,''))+'</li>'; i++; } html+='</ol>'; continue; }
+    html+='<p>'+inline(ln)+'</p>'; i++;
+  }
+  return html;
+}
+function downloadWord(txt, kind){
+  var titles={summary:'MiniJJ-study-sheet',answers:'MiniJJ-answer-guide',briefing:'MiniJJ-briefing',notes:'MiniJJ-questions'};
+  var fn=(titles[kind]||'MiniJJ')+'.doc';
+  var subt={summary:'Personalised revision',answers:'For the teacher',briefing:'What to revise',notes:'VCE Business Management'}[kind]||'VCE Business Management';
+  var headTitle={summary:'My Study Sheet',answers:'Answer & Marking Guide',briefing:'Study Briefing',notes:'Question Sheet'}[kind]||'MiniJJ';
+  var bodyHTML='<div class="pd-foot">MiniJJ · VCE Business Management</div>'+buildWordBody(txt, kind);
+  var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>'+headTitle+'</title>'+
+    '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->'+
+    '<style>'+wordCSS()+'</style></head><body>'+bodyHTML+'</body></html>';
+  var blob=new Blob(['\ufeff'+html], {type:'application/msword'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fn;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+}
+
+function generatePDF(txt, kind){
+  if(!(window.jspdf && window.jspdf.jsPDF)){
+    alert("The PDF tool is still loading (or the internet is blocked). Please check your connection and try again in a moment.");
+    return;
+  }
+  var jsPDF = window.jspdf.jsPDF;
+  var doc = new jsPDF({unit:'pt', format:'a4'});
+
+  // Convert characters the built-in PDF fonts can't render into safe equivalents.
+  function pdfSafe(s){
+    if(s==null) return '';
+    return (''+s)
+      .replace(/\u2192|\u2794|\u27a4|\u2799|\u279c/g,'->')   // arrows
+      .replace(/\u2190/g,'<-')
+      .replace(/\u2013|\u2014/g,'-')                          // en/em dash
+      .replace(/\u2018|\u2019|\u201b/g,"'")                   // smart single quotes
+      .replace(/\u201c|\u201d|\u201e/g,'"')                   // smart double quotes
+      .replace(/\u2026/g,'...')                                // ellipsis
+      .replace(/\u2022|\u25cf|\u25aa|\u2023|\u2043/g,'-')      // bullets
+      .replace(/\u2713|\u2714/g,'[v]')                         // check marks (outside mark cards)
+      .replace(/\u2717|\u2718|\u2716/g,'[x]')                  // crosses
+      .replace(/\u00d7/g,'x')                                  // multiplication sign
+      .replace(/[\u2028\u2029]/g,'\n')                         // line/para separators
+      .replace(/\u00a0/g,' ')                                  // non-breaking space
+      .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{1F1E6}-\u{1F1FF}]/gu,'') // emoji
+      .replace(/[^\x00-\xFF]/g,'');                            // anything else non-Latin-1
+  }
+  txt = pdfSafe(txt);
+
+  var PW = doc.internal.pageSize.getWidth();
+  var PH = doc.internal.pageSize.getHeight();
+  var M = 48;
+  var x = M, y = 0;
+  var maxW = PW - M*2;
+  var GREEN=[31,138,91], GREEN_DK=[15,61,46], INK=[25,51,42], MUTED=[95,125,112], GREEN_LT=[234,248,241], AMBER=[233,162,59], CORAL=[232,118,90];
+
+  function header(title, subtitle){
+    doc.setFillColor(GREEN_DK[0],GREEN_DK[1],GREEN_DK[2]);
+    doc.rect(0,0,PW,86,'F');
+    doc.setFillColor(169,116,77); doc.circle(M+16,43,16,'F');
+    doc.setFillColor(232,211,181); doc.circle(M+16,46,9,'F');
+    doc.setFillColor(43,32,24); doc.circle(M+11,42,2.2,'F'); doc.circle(M+21,42,2.2,'F');
+    doc.setTextColor(255,255,255);
+    doc.setFont(BODY_FONT,'bold'); doc.setFontSize(20);
+    doc.text(title, M+44, 40);
+    doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(200,225,212);
+    doc.text(subtitle, M+44, 58);
+    doc.setFontSize(8); doc.setTextColor(160,200,180);
+    doc.text('MiniJJ \u00b7 VCE Business Management', M+44, 72);
+    y = 118;
+  }
+  function pagebreak(need){ if(y + (need||0) > PH - 50){ doc.addPage(); y = 60; } }
+  // Try to register Arial-like behaviour: jsPDF's 'helvetica' is metrically Arial.
+  var BODY_FONT = 'helvetica';
+  function wrapText(str, font, style, size, color, lineGap){
+    doc.setFont(font,style); doc.setFontSize(size); doc.setTextColor(color[0],color[1],color[2]);
+    var lines = doc.splitTextToSize(str, maxW);
+    lines.forEach(function(ln){ pagebreak(size+(lineGap||6)); doc.text(ln, x, y); y += size + (lineGap||6); });
+  }
+  // Render a line with inline **bold** and *italic*, wrapping to the given width.
+  // Splits into runs, then lays out word-by-word so weight changes mid-line work.
+  function richText(str, size, color, opts){
+    opts=opts||{};
+    var startX = opts.x!=null?opts.x:x;
+    var width = opts.width!=null?opts.width:(maxW-(startX-x));
+    var lineGap = opts.lineGap!=null?opts.lineGap:5;
+    doc.setFontSize(size); doc.setTextColor(color[0],color[1],color[2]);
+    // tokenise into runs with weight
+    var runs=[]; var re=/(\*\*([^*]+)\*\*|\*([^*]+)\*)/g; var last=0, m;
+    while((m=re.exec(str))){
+      if(m.index>last) runs.push({t:str.slice(last,m.index),b:false,i:false});
+      if(m[2]!=null) runs.push({t:m[2],b:true,i:false});
+      else runs.push({t:m[3],b:false,i:true});
+      last=re.lastIndex;
+    }
+    if(last<str.length) runs.push({t:str.slice(last),b:false,i:false});
+    // lay out words
+    var cx=startX; var spaceW;
+    runs.forEach(function(run){
+      doc.setFont(BODY_FONT, run.b?'bold':(run.i?'italic':'normal'));
+      var words=run.t.split(/(\s+)/); // keep spaces
+      words.forEach(function(w){
+        if(w==='') return;
+        var ww=doc.getTextWidth(w);
+        if(/^\s+$/.test(w)){ cx+=ww; return; }
+        if(cx+ww > startX+width){ y+=size+lineGap; pagebreak(size+lineGap); cx=startX; }
+        doc.text(w, cx, y); cx+=ww;
+      });
+    });
+    y+=size+lineGap;
+    doc.setFont(BODY_FONT,'normal');
+  }
+
+  if(/\[\[MARK\]\]/.test(txt)){
+    header('Your Feedback', 'Marked by MiniJJ');
+    var block = txt.match(/\[\[MARK\]\]([\s\S]*?)\[\[\/MARK\]\]/)[1];
+    var score=(block.match(/SCORE:\s*(.+)/)||[])[1]||'';
+    var verdict=(block.match(/VERDICT:\s*(.+)/)||[])[1]||'';
+    var improve=(block.match(/IMPROVE:\s*([\s\S]+?)(?:\n[A-Z]+:|$)/)||[])[1]||'';
+    var crit=[]; var cm=block.match(/CRITERIA:\s*([\s\S]*?)(?:\nIMPROVE:|$)/);
+    if(cm){ cm[1].split('\n').forEach(function(l){ var p=l.split('|').map(function(s){return s.trim();}); if(p.length>=2&&(p[0]==='\u2713'||p[0]==='~'||p[0]==='\u2717')) crit.push(p); }); }
+    if(score && score.toLowerCase()!=='hidden'){
+      doc.setFillColor(GREEN[0],GREEN[1],GREEN[2]); doc.roundedRect(x,y,90,52,8,8,'F');
+      doc.setTextColor(255,255,255); doc.setFont(BODY_FONT,'bold'); doc.setFontSize(22);
+      doc.text(score, x+45, y+30, {align:'center'});
+      doc.setFont('helvetica','normal'); doc.setFontSize(8);
+      doc.text('ESTIMATE', x+45, y+44, {align:'center'});
+      doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.setTextColor(GREEN_DK[0],GREEN_DK[1],GREEN_DK[2]);
+      doc.text(doc.splitTextToSize(verdict, maxW-105), x+105, y+20);
+      y += 70;
+    } else { wrapText(verdict,'helvetica','bold',12,GREEN_DK,7); y+=6; }
+    crit.forEach(function(c){
+      pagebreak(34);
+      var col = c[0]==='\u2713'?GREEN:(c[0]==='~'?AMBER:CORAL);
+      doc.setFillColor(col[0],col[1],col[2]); doc.circle(x+9, y+9, 9,'F');
+      doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(11);
+      doc.text(c[0], x+9, y+13, {align:'center'});
+      doc.setTextColor(INK[0],INK[1],INK[2]); doc.setFont('helvetica','normal'); doc.setFontSize(11);
+      var ctl = doc.splitTextToSize(c[1], maxW-90);
+      doc.text(ctl, x+28, y+12);
+      if(c[2]){ doc.setFont('helvetica','bold'); doc.setTextColor(MUTED[0],MUTED[1],MUTED[2]); doc.text(c[2], PW-M, y+12, {align:'right'}); }
+      y += Math.max(26, ctl.length*14+8);
+      doc.setDrawColor(220,235,226); doc.line(x, y-6, PW-M, y-6);
+    });
+    if(improve){
+      y += 8; pagebreak(70);
+      doc.setFont('helvetica','normal'); doc.setFontSize(11);
+      var il = doc.splitTextToSize(improve.trim(), maxW-28);
+      var boxH = 30 + il.length*14;
+      doc.setFillColor(GREEN_LT[0],GREEN_LT[1],GREEN_LT[2]); doc.roundedRect(x,y,maxW,boxH,8,8,'F');
+      doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(GREEN[0],GREEN[1],GREEN[2]);
+      doc.text('TO GAIN MORE MARKS', x+14, y+20);
+      doc.setFont('helvetica','normal'); doc.setFontSize(11); doc.setTextColor(GREEN_DK[0],GREEN_DK[1],GREEN_DK[2]);
+      doc.text(il, x+14, y+36);
+      y += boxH;
+    }
+    doc.save('MiniJJ-feedback.pdf');
+    return;
+  }
+
+  header(kind==='summary' ? 'My Study Sheet' : (kind==='answers' ? 'Answer & Marking Guide' : (kind==='briefing' ? 'Study Briefing' : 'Notes from MiniJJ')), kind==='summary' ? 'Personalised revision' : (kind==='answers' ? 'For the teacher' : (kind==='briefing' ? 'What to revise' : 'Business Management')));
+  var lines = txt.replace(/\r/g,'').split('\n');
+  for(var i=0;i<lines.length;i++){
+    var ln = lines[i];
+    if(/^\s*$/.test(ln)){ y += 6; continue; }
+    if(/\|/.test(ln) && i+1<lines.length && /^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i+1]) && /-/.test(lines[i+1])){
+      var headerRow = ln.split('|').map(function(s){return s.trim();}).filter(function(s,idx,a){return !(idx===0&&s==='')&&!(idx===a.length-1&&s==='');});
+      i+=2; var rows=[];
+      while(i<lines.length && /\|/.test(lines[i])){ rows.push(lines[i].split('|').map(function(s){return s.trim();}).filter(function(s,idx,a){return !(idx===0&&s==='')&&!(idx===a.length-1&&s==='');})); i++; }
+      i--;
+      var cols=headerRow.length, cw=maxW/cols;
+      pagebreak(28);
+      doc.setFillColor(GREEN[0],GREEN[1],GREEN[2]); doc.rect(x,y,maxW,22,'F');
+      doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(10);
+      headerRow.forEach(function(hh,ci){ doc.text(hh, x+ci*cw+6, y+15); }); y+=22;
+      rows.forEach(function(r,ri){
+        pagebreak(22);
+        if(ri%2===1){ doc.setFillColor(GREEN_LT[0],GREEN_LT[1],GREEN_LT[2]); doc.rect(x,y,maxW,20,'F'); }
+        doc.setTextColor(INK[0],INK[1],INK[2]); doc.setFont('helvetica','normal'); doc.setFontSize(10);
+        r.forEach(function(c,ci){ var cl=doc.splitTextToSize(c,cw-10); doc.text(cl[0]||'', x+ci*cw+6, y+14); }); y+=20;
+      });
+      y += 8; continue;
+    }
+    // Ruled blank answer line (a row of underscores) -> handled within the question block below.
+    // A stray underscore line outside a question: draw a clean rule with generous spacing.
+    if(/^_{6,}$/.test(ln.trim())){
+      pagebreak(24);
+      doc.setDrawColor(205,220,211); doc.setLineWidth(0.6);
+      doc.line(x, y+6, x+maxW, y+6); y += 24; doc.setLineWidth(1);
+      continue;
+    }
+    // Question block: gather header + question text + answer lines, keep them together
+    var qh = ln.match(/^\s*(?:\*\*)?\s*Question\s+(\d+)\b(.*)$/i);
+    if(qh){
+      // gather the question's text lines and count answer lines until the next "Question N" or end
+      var rest = qh[2].replace(/\*\*/g,'').trim().replace(/^[\s\-–—:]+/,'');
+      var qTextLines=[], answerLines=0, j=i+1;
+      while(j<lines.length){
+        var nx=lines[j];
+        if(/^\s*(?:\*\*)?\s*Question\s+\d+\b/i.test(nx)) break;
+        if(/^_{6,}$/.test(nx.trim())){ answerLines++; }
+        else if(/^\s*$/.test(nx)){ /* skip blanks */ }
+        else { qTextLines.push(nx.replace(/\*\*/g,'').replace(/[*`]/g,'')); }
+        j++;
+      }
+      // wrap question text to measure; pull out any [Source: ...] or [Original question] tag
+      var sourceTag='';
+      var cleanedQ=[];
+      qTextLines.forEach(function(t){
+        var sm=t.match(/\[\s*(Source:[^\]]+|Original question)\s*\]/i);
+        if(sm){ sourceTag=sm[1].trim(); t=t.replace(sm[0],'').trim(); }
+        if(t) cleanedQ.push(t);
+      });
+      doc.setFont('helvetica','normal'); doc.setFontSize(11.5);
+      var wrapped=[];
+      cleanedQ.forEach(function(t){ doc.splitTextToSize(t, maxW-4).forEach(function(w){wrapped.push(w);}); });
+      var ANSWER_GAP=38; // roomy double-spaced lines for handwriting
+      var blockH = 38 /*header*/ + (sourceTag?14:0) + 10 + wrapped.length*16 + 12 + answerLines*ANSWER_GAP + 18;
+      // keep the whole question together: new page if it won't fit (unless it's taller than a full page)
+      var avail = PH - 50 - y;
+      if(blockH > avail && blockH < (PH-100)){ doc.addPage(); y = 60; }
+      else { pagebreak(70); }
+      // separate difficulty from the rest of the meta for colour
+      var diff=''; var restMeta=rest;
+      var dm=rest.match(/\((Basic|Moderate|Challenging)\)/i);
+      if(dm){ diff=dm[1]; restMeta=rest.replace(dm[0],'').replace(/\s{2,}/g,' ').trim(); }
+      // header pill
+      y += 6;
+      doc.setFillColor(GREEN_LT[0],GREEN_LT[1],GREEN_LT[2]);
+      doc.roundedRect(x, y, maxW, 32, 7, 7, 'F');
+      doc.setFont(BODY_FONT,'bold'); doc.setFontSize(13.5); doc.setTextColor(GREEN_DK[0],GREEN_DK[1],GREEN_DK[2]);
+      doc.text('Question '+qh[1], x+14, y+21);
+      var rx = x+maxW-14;
+      if(diff){
+        var dc = /challenging/i.test(diff)?CORAL:(/moderate/i.test(diff)?AMBER:GREEN);
+        doc.setFont('helvetica','bold'); doc.setFontSize(9.5);
+        var dw = doc.getTextWidth(diff.toUpperCase())+14;
+        doc.setFillColor(dc[0],dc[1],dc[2]); doc.roundedRect(rx-dw, y+8, dw, 16, 8, 8, 'F');
+        doc.setTextColor(255,255,255); doc.text(diff.toUpperCase(), rx-dw/2, y+19, {align:'center'});
+        rx -= dw + 8;
+      }
+      if(restMeta){ doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(GREEN[0],GREEN[1],GREEN[2]); doc.text(restMeta, rx, y+21, {align:'right'}); }
+      y += 32 + 12;
+      // source caption
+      if(sourceTag){
+        doc.setFont('helvetica','italic'); doc.setFontSize(9); doc.setTextColor(MUTED[0],MUTED[1],MUTED[2]);
+        doc.text(sourceTag, x, y); y += 14;
+      }
+      y += 2;
+      // question text (supports inline bold)
+      cleanedQ.forEach(function(t){ richText(t.replace(/`/g,''), 11.5, INK, {lineGap:4.5}); });
+      y += 6;
+      // answer lines with breathing room
+      doc.setDrawColor(205,220,211); doc.setLineWidth(0.6);
+      for(var a=0;a<answerLines;a++){ pagebreak(ANSWER_GAP); doc.line(x, y, x+maxW, y); y += ANSWER_GAP; }
+      doc.setLineWidth(1);
+      y += 16; // gap before next question
+      i = j-1;
+      continue;
+    }
+    var hh2 = ln.match(/^(#{1,4})\s+(.*)$/);
+    if(hh2){ y+=8; pagebreak(24); doc.setFont(BODY_FONT,'bold'); doc.setFontSize(13.5); doc.setTextColor(GREEN_DK[0],GREEN_DK[1],GREEN_DK[2]); var ht=doc.splitTextToSize(hh2[2].replace(/\*\*/g,'').replace(/[*`]/g,''),maxW); ht.forEach(function(h){pagebreak(18);doc.text(h,x,y);y+=18;}); y+=2; continue; }
+    if(/^\s*[-*+]\s+/.test(ln)){
+      var bt = ln.replace(/^\s*[-*+]\s+/,'');
+      pagebreak(18);
+      doc.setFillColor(GREEN[0],GREEN[1],GREEN[2]); doc.circle(x+4, y-3, 2.2,'F');
+      richText(bt.replace(/`/g,''), 11, INK, {x:x+14, width:maxW-14, lineGap:4.5});
+      continue;
+    }
+    if(/^\s*\d+[.)]\s+/.test(ln)){
+      var num = ln.match(/^\s*(\d+[.)])\s+/)[1];
+      var ntxt = ln.replace(/^\s*\d+[.)]\s+/,'');
+      pagebreak(18);
+      doc.setFont(BODY_FONT,'bold'); doc.setFontSize(11); doc.setTextColor(GREEN_DK[0],GREEN_DK[1],GREEN_DK[2]); doc.text(num, x, y);
+      richText(ntxt.replace(/`/g,''), 11, INK, {x:x+20, width:maxW-20, lineGap:4.5});
+      continue;
+    }
+    richText(ln.replace(/`/g,''), 11, INK, {lineGap:4.5});
+  }
+  doc.setFontSize(8); doc.setTextColor(MUTED[0],MUTED[1],MUTED[2]);
+  doc.text('Generated by MiniJJ', M, PH-28);
+  doc.save(kind==='summary' ? 'MiniJJ-study-sheet.pdf' : (kind==='answers' ? 'MiniJJ-answer-guide.pdf' : (kind==='briefing' ? 'MiniJJ-briefing.pdf' : 'MiniJJ-questions.pdf')));
+}
+
+/* ============================================================
+   TEACHER TOOLS
+   ============================================================ */
+function teacherTab(name){
+  document.querySelectorAll('.ttab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab===name); });
+  document.querySelectorAll('.tpanel').forEach(function(p){ p.classList.remove('active'); });
+  document.getElementById('tab-'+name).classList.add('active');
+  if(name==='results') renderRoster();
+}
+
+/* Decide endpoint: secure backend (students, key hidden) or direct API (teacher with key). */
+function miniJJendpoint(){
+  if(store.backend){ return {url:store.backend, headers:{"Content-Type":"application/json","x-class-password":store.classpw||""}}; }
+  return {url:"https://api.anthropic.com/v1/messages", headers:{"Content-Type":"application/json","x-api-key":store.key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"}};
+}
+function miniJJready(){ return !!store.backend || !!store.key; }
+
+/* Generic one-off call to MiniJJ (not part of the student chat thread) */
+function askJJ(prompt, systemExtra, cb){
+  if(!miniJJready()){ cb({error:"MiniJJ isn't connected yet. Add your API key (or a secure backend URL) in the Train MiniJJ tab."}); return; }
+  var controller=new AbortController(); var to=setTimeout(function(){controller.abort();},60000);
+  var sys = buildSystem() + (systemExtra? ("\n\n"+systemExtra) : "");
+  var ep=miniJJendpoint();
+  fetch(ep.url,{
+    method:"POST", signal:controller.signal,
+    headers:ep.headers,
+    body: JSON.stringify(Object.assign({ model:"claude-haiku-4-5-20251001", max_tokens:3000, system:sys, messages:[{role:"user",content:prompt}] }, store.flags.websearch?{tools:[{type:"web_search_20250305",name:"web_search",max_uses:3}]}:{}))
+  }).then(function(r){ clearTimeout(to); return r.json().then(function(d){return {ok:r.ok,status:r.status,data:d};}); })
+   .then(function(res){
+     if(!res.ok || (res.data && res.data.error)){ cb({error:(res.data&&res.data.error&&res.data.error.message)||('HTTP '+res.status)}); return; }
+     var txt=(res.data.content||[]).filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join("\n");
+     cb({text:txt});
+   }).catch(function(e){ clearTimeout(to); cb({error:e.message||'Network error'}); });
+}
+function toolLoading(elId){ document.getElementById(elId).innerHTML='<div class="render"><span class="typing"><span></span><span></span><span></span></span> MiniJJ is working on it…</div>'; }
+function toolError(elId,msg){ document.getElementById(elId).innerHTML='<div class="render" style="border-color:#f5c6c0;background:#fdecea;">Hmm — '+escapeHtml(msg)+'</div>'; }
+
+/* ---- Unpack & explain ---- */
+function runUnpack(){
+  var c=document.getElementById('unpackinput').value.trim(); if(!c){return;}
+  toolLoading('unpackout');
+  var p="As a teaching aid for the teacher (not the student), help me teach this key knowledge: \""+c+"\".\n\nGive me, using clear markdown headings:\n1. A plain one-sentence definition.\n2. The deeper 'why it matters' for Business Management.\n3. 2-3 common student misconceptions and how to correct them.\n4. A concrete Australian business example.\n5. How it links to other key knowledge in the course.\n6. Three ways to explain it: a simple version, a Year-12-level version, and an analogy.\n7. One quick check-for-understanding question I could ask the class.";
+  askJJ(p, "You are talking to the TEACHER as their planning assistant. Be practical and concise.", function(r){
+    if(r.error){ toolError('unpackout', r.error); return; }
+    document.getElementById('unpackout').innerHTML='<div class="render">'+renderMarkdown(r.text)+'</div>'+dlButtonHTML('unpackout');
+    window.__lastUnpack=r.text;
+  });
+}
+
+/* ---- Homework maker: question sheet + separate answers ---- */
+function runHomework(){
+  var topic=document.getElementById('hwtopic').value.trim();
+  var skills=document.getElementById('hwskills').value.trim();
+  var count=document.getElementById('hwcount').value;
+  var style=document.getElementById('hwstyle').options[document.getElementById('hwstyle').selectedIndex].value;
+  if(!topic){return;}
+  toolLoading('hwout');
+  var p="Create a homework/question sheet for VCE Business Management.\nTopic: "+topic+"\nKey skills to target: "+(skills||'a range of command terms')+"\nNumber of questions: "+count+"\nStyle: "+style+"\n\nReturn TWO clearly separated sections using these EXACT separators:\n===QUESTIONS===\n(the question sheet only — use the question format with 'Question N (type) (X marks)', scenario first for case studies, then the question, then exactly 4 underscore lines per mark)\n===ANSWERS===\n(an answer & marking guide. Start with a heading '## Answer & Marking Guide'. Then FOR EACH question, in this exact structure:\n### Question N\n[ANSWER]Your concise sample/model answer here.[/ANSWER]\nThen a marking rubric as a markdown table with these columns:\n| Criteria | Marks |\n| --- | --- |\n| what earns the mark | 1 |\nUse one row per mark or criterion. Repeat this block for every question.)";
+  askJJ(p, "You are creating teacher resources. Follow the question formatting rules exactly.", function(r){
+    if(r.error){ toolError('hwout', r.error); return; }
+    var qpart=r.text, apart="";
+    var mq=r.text.split(/===\s*ANSWERS\s*===/i);
+    if(mq.length>1){ apart=mq[1]; qpart=mq[0].replace(/===\s*QUESTIONS\s*===/i,'').trim(); }
+    window.__hwQ=qpart; window.__hwA=apart;
+    var html='<div class="render">'+renderMarkdown(qpart.slice(0,600)+(qpart.length>600?'\n\n…(full sheet in the PDF)':''))+'</div>';
+    html+='<div class="dlpair">';
+    html+='<button class="dl-btn" onclick="capturePDF(window.__hwQ,\'notes\')"><i class=\"ti ti-download\"></i> Question sheet (PDF)</button>';
+    html+='<button class="dl-btn dl-word" onclick="downloadWord(window.__hwQ,\'notes\')"><i class=\"ti ti-file-text\"></i> Questions (Word)</button>';
+    if(apart) html+='<button class="dl-btn" onclick="capturePDF(window.__hwA,\'answers\')"><i class=\"ti ti-download\"></i> Answer guide (PDF)</button>';
+    if(apart) html+='<button class="dl-btn dl-word" onclick="downloadWord(window.__hwA,\'answers\')"><i class=\"ti ti-file-text\"></i> Answers (Word)</button>';
+    html+='</div>';
+    document.getElementById('hwout').innerHTML=html;
+  });
+}
+function dlButtonHTML(srcVar){
+  return '<div class="dlpair"><button class="dl-btn" onclick="capturePDF(window.__lastUnpack,\'notes\')"><i class=\"ti ti-download\"></i> Save as PDF</button><button class="dl-btn dl-word" onclick="downloadWord(window.__lastUnpack,\'notes\')"><i class=\"ti ti-file-text\"></i> Save as Word</button></div>';
+}
+
+/* ---- Class results & roster (browser-stored) ---- */
+var roster = JSON.parse(localStorage.getItem('bm_roster')||'{"students":{},"tasks":[]}');
+function saveRoster(){ localStorage.setItem('bm_roster', JSON.stringify(roster)); }
+function normMark(v){
+  if(v==null) return null;
+  var s=(''+v).trim();
+  var frac=s.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);
+  if(frac) return {raw:s, pct: Math.round(parseFloat(frac[1])/parseFloat(frac[2])*100)};
+  var pct=s.match(/^(\d+(?:\.\d+)?)\s*%$/);
+  if(pct) return {raw:s, pct: Math.round(parseFloat(pct[1]))};
+  var num=parseFloat(s);
+  if(!isNaN(num)) return {raw:s, pct: num<=1?Math.round(num*100):(num<=100?Math.round(num):null)};
+  return null;
+}
+function addResult(name, taskName, markObj){
+  name=name.trim(); if(!name) return;
+  if(!roster.students[name]) roster.students[name]={results:{}};
+  roster.students[name].results[taskName]=markObj;
+  if(roster.tasks.indexOf(taskName)<0) roster.tasks.push(taskName);
+}
+function addManualResults(){
+  var task=document.getElementById('taskname').value.trim()||('Task '+(roster.tasks.length+1));
+  var lines=document.getElementById('manualresults').value.split('\n');
+  var added=0;
+  lines.forEach(function(l){
+    if(!l.trim()) return;
+    var parts=l.split(/[,\t]/);
+    if(parts.length>=2){ var m=normMark(parts.slice(1).join(',')); addResult(parts[0], task, m); added++; }
+  });
+  saveRoster(); renderRoster();
+  document.getElementById('manualresults').value=''; 
+}
+function readResults(input){
+  var f=input.files[0]; if(!f) return;
+  var task=document.getElementById('taskname').value.trim()|| f.name.replace(/\.(xlsx|xls|csv)$/i,'');
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var data=new Uint8Array(reader.result);
+      var wb=XLSX.read(data,{type:'array'});
+      var ws=wb.Sheets[wb.SheetNames[0]];
+      var rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+      ingestRows(rows, task);
+      saveRoster(); renderRoster();
+      alert('Imported! Added/updated students from '+f.name+'.');
+    }catch(e){ alert("Couldn't read that file: "+e.message); }
+  };
+  reader.readAsArrayBuffer(f);
+  input.value='';
+}
+/* Flexible: find the name column and mark column(s) */
+function ingestRows(rows, task){
+  if(!rows||!rows.length) return;
+  // find header row: the row containing something like 'name' or 'student'
+  var headerIdx=0, header=rows[0];
+  for(var i=0;i<Math.min(rows.length,5);i++){
+    if(rows[i].some(function(c){return /name|student/i.test(''+c);})){ headerIdx=i; header=rows[i]; break; }
+  }
+  var nameCol=0;
+  header.forEach(function(c,ci){ if(/name|student/i.test(''+c)) nameCol=ci; });
+  // mark columns = headers that look like marks/tasks/scores, else any numeric column
+  var markCols=[];
+  header.forEach(function(c,ci){ if(ci!==nameCol && /mark|score|result|sac|test|exam|task|grade|%|total/i.test(''+c)) markCols.push(ci); });
+  for(var r=headerIdx+1;r<rows.length;r++){
+    var row=rows[r]; if(!row) continue;
+    var nm=(''+(row[nameCol]||'')).trim();
+    if(!nm || /name|student/i.test(nm)) continue;
+    if(markCols.length){
+      markCols.forEach(function(ci){
+        var m=normMark(row[ci]);
+        if(m){ var tn=(''+(header[ci]||task)).trim()||task; addResult(nm, tn, m); }
+      });
+    } else {
+      // no obvious mark columns: take the first numeric cell after the name
+      for(var ci=0;ci<row.length;ci++){ if(ci===nameCol) continue; var m=normMark(row[ci]); if(m){ addResult(nm, task, m); break; } }
+    }
+  }
+}
+function renderRoster(){
+  var el=document.getElementById('rosterout'); if(!el) return;
+  var names=Object.keys(roster.students);
+  if(!names.length){ el.innerHTML='<p class="sub">No students yet — upload results or add them above.</p>'; return; }
+  var html='<table class="roster-tbl"><thead><tr><th>Student</th><th>Results</th><th>Trend</th></tr></thead><tbody>';
+  names.sort().forEach(function(n){
+    var res=roster.students[n].results;
+    var keys=Object.keys(res);
+    var marks=keys.map(function(k){ return res[k]; }).filter(Boolean);
+    var chips=keys.map(function(k){ return '<span class="rmark" title="'+escapeHtml(k)+'">'+escapeHtml(res[k]?res[k].raw:'-')+'</span>'; }).join('');
+    var trend='flat', sym='→';
+    var pcts=marks.map(function(m){return m.pct;}).filter(function(p){return p!=null;});
+    if(pcts.length>=2){ var d=pcts[pcts.length-1]-pcts[0]; if(d>3){trend='up';sym='↗ improving';} else if(d<-3){trend='down';sym='↘ slipping';} else {sym='→ steady';} }
+    else { sym='—'; }
+    html+='<tr><td class="roster-name">'+escapeHtml(n)+'</td><td><div class="roster-marks">'+(chips||'<span class="sub">no marks</span>')+'</div></td><td class="rtrend '+trend+'">'+sym+'</td></tr>';
+  });
+  html+='</tbody></table>';
+  el.innerHTML=html;
+}
+function clearRoster(){ if(confirm('Clear all student data on this device?')){ roster={students:{},tasks:[]}; saveRoster(); renderRoster(); document.getElementById('analysiscard').style.display='none'; } }
+function runClassAnalysis(){
+  var names=Object.keys(roster.students);
+  if(!names.length){ alert('Add some results first.'); return; }
+  document.getElementById('analysiscard').style.display='block';
+  toolLoading('analysisout');
+  var summary=names.map(function(n){ var res=roster.students[n].results; return n+': '+Object.keys(res).map(function(k){return k+'='+(res[k]?res[k].raw:'-');}).join(', '); }).join('\n');
+  var p="Here are my class's results so far. Analyse the whole class for me as a teacher.\n\n"+summary+"\n\nGive me, using markdown headings:\n1. Overall class picture (averages, spread).\n2. Students who may need support (and why), and students doing well.\n3. Any patterns across tasks (improving / slipping).\n4. The top 2-3 things to reteach or focus on next, based on these results.\nKeep it practical and kind.";
+  askJJ(p, "You are the teacher's data assistant. Be specific and supportive; never harsh about individual students.", function(r){
+    if(r.error){ toolError('analysisout', r.error); return; }
+    document.getElementById('analysisout').innerHTML='<div class="render">'+renderMarkdown(r.text)+'</div>';
+  });
+}
+
+/* ---- Study briefing notes ---- */
+function runBriefing(){
+  var unit=document.getElementById('brunit').value;
+  var aos=document.getElementById('braos').value;
+  var title=document.getElementById('brtitle').value.trim();
+  var date=document.getElementById('brdate').value.trim();
+  var marks=document.getElementById('brmarks').value.trim();
+  var sections=document.getElementById('brsections').value.trim();
+  var notes=document.getElementById('brnotes').value.trim();
+  toolLoading('briefout');
+  var p="Prepare student-facing STUDY BRIEFING NOTES for an upcoming assessment in VCE Business Management.\n"+
+    (title?("Paper title: "+title+"\n"):"")+
+    "Unit: "+unit+"\nArea of Study: "+aos+"\n"+
+    (date?("Date: "+date+"\n"):"")+
+    (marks?("Total marks: "+marks+"\n"):"")+
+    (sections?("Sections / components: "+sections+"\n"):"")+
+    (notes?("Notes to flag: "+notes+"\n"):"")+
+    "\nWrite it FOR THE STUDENTS, in a clear, encouraging tone, using markdown headings. Include:\n"+
+    "1. A header summary line stating the paper title, date, total marks and sections (only those provided).\n"+
+    "2. A short intro: what this assessment covers.\n"+
+    "3. 'What's being assessed' — break it down by the sections/components given, noting marks per section if provided.\n"+
+    "4. 'What we covered in this area of study' — a checklist of the topics/key knowledge, as bullet points.\n"+
+    "5. 'Key knowledge to revise' — the specific theory and concepts, briefly explained.\n"+
+    "6. 'Key skills being tested' — the command terms and application skills, with a one-line tip for each.\n"+
+    "7. 'How to prepare' — 3-4 practical revision steps.\n"+
+    "Base it on the VCAA study design and the teacher's resources. Keep it tight and useful — something a student could revise straight from.";
+  askJJ(p, "You are preparing a briefing/checklist that the teacher will hand to students. Be accurate to the VCE Business Management study design.", function(r){
+    if(r.error){ toolError('briefout', r.error); return; }
+    window.__brief=r.text;
+    document.getElementById('briefout').innerHTML='<div class="render">'+renderMarkdown(r.text)+'</div>'+
+      '<div class="dlpair"><button class="dl-btn" onclick="capturePDF(window.__brief,\'briefing\')"><i class=\"ti ti-download\"></i> Download briefing (PDF)</button><button class="dl-btn dl-word" onclick="downloadWord(window.__brief,\'briefing\')"><i class=\"ti ti-file-text\"></i> Download (Word)</button></div>';
+  });
+}
+
+/* ============================================================
+   CHAT — REAL AI CALL
+   ============================================================ */
+var chatHistory = [];
+var studentFocus = "";
+function setFocus(area){
+  studentFocus = area;
+  var picker = document.getElementById('focuspicker');
+  if(picker) picker.remove();
+  // friendly confirmation + let MiniJJ kick off, specialising in the chosen area
+  callJJ("I want to focus on "+area+" today. Briefly say you'll specialise in that, then ask me one short question to get started.", false, null);
+}
+
+function checkConn(){
+  var dot=document.getElementById('conndot'), label=document.getElementById('connlabel');
+  if(store.key||store.backend){dot.classList.add('ok');label.textContent='MiniJJ is online';}
+  else{dot.classList.remove('ok');label.textContent='Not connected — see Admin';}
+}
+function quick(q){document.getElementById('chatinput').value=q;document.querySelector('.chatbox').scrollIntoView({behavior:'smooth',block:'center'});sendChat();}
+function toolStart(seed){
+  document.querySelector('.chatbox').scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(function(){ callJJ(seed,true); },350);
+}
+function startQuiz(){
+  document.querySelector('.chatbox').scrollIntoView({behavior:'smooth',block:'center'});
+  var body=document.getElementById('chatbody');
+  var w=document.createElement('div'); w.className='msg b';
+  w.innerHTML='<div class="who"><svg><use href="#bear"/></svg> MiniJJ</div><div class="body">Sure! How would you like to be quizzed? 🐻'+
+    '<div class="quizpick">'+
+    '<button class="qp-btn" onclick="quizChoose(this,\'multiple choice questions where I tap the correct answer\')">📝 Multiple choice</button>'+
+    '<button class="qp-btn" onclick="quizChoose(this,\'term-and-definition flashcards I can flip, to test if I know the key terms\')">🔄 Flashcards</button>'+
+    '<button class="qp-btn" onclick="quizChoose(this,\'a mix of question types — multiple choice, fill in the blank, true or false, ordering, and short answer — for variety\')">🎲 Mix it up</button>'+
+    '</div>'+
+    '<div class="quizpick"><input id="quiztopic" class="qp-topic" placeholder="On which topic? (optional)"></div>'+
+    '</div>';
+  body.appendChild(w); body.scrollTop=body.scrollHeight;
+}
+function quizChoose(btn, kind){
+  var topicEl=document.getElementById('quiztopic');
+  var topic = topicEl? topicEl.value.trim() : '';
+  // disable the picker
+  var pick = btn.closest('.body');
+  pick.querySelectorAll('.qp-btn,.qp-topic').forEach(function(e){ e.disabled=true; e.style.opacity=.6; });
+  var seed = 'Quiz me with '+kind+(topic?(' on '+topic):'')+'. Use the interactive quiz format.';
+  callJJ(seed, true);
+}
+function pushUser(text){
+  var body=document.getElementById('chatbody');
+  var u=document.createElement('div');u.className='msg u';u.textContent=text;body.appendChild(u);
+  body.scrollTop=body.scrollHeight;
+}
+function pushJJ(){
+  var body=document.getElementById('chatbody');
+  var w=document.createElement('div');w.className='msg b';
+  w.innerHTML='<div class="who"><svg><use href="#bear"/></svg> MiniJJ</div><div class="body typing"><span></span><span></span><span></span></div>';
+  body.appendChild(w);body.scrollTop=body.scrollHeight;
+  return w.querySelector('.body');
+}
+/* ===== student file attachment ===== */
+var pendingFile = null; // {kind:'image'|'pdf', media_type, data(base64), name}
+function attachStudentFile(input){
+  var f = input.files[0]; if(!f) return;
+  var name = f.name.toLowerCase();
+  var isPdf = f.type === 'application/pdf' || /\.pdf$/.test(name);
+  var isText = /^text\//.test(f.type) || /\.(txt|md|csv)$/.test(name);
+  var isDocx = /\.docx$/.test(name) || f.type==='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+  var isImage = /^image\//.test(f.type);
+  if(isImage || isPdf){
+    var reader = new FileReader();
+    reader.onload = function(){
+      var b64 = reader.result.split(',')[1];
+      pendingFile = { kind: isPdf?'pdf':'image', media_type: f.type||'application/pdf', data: b64, name: f.name, dataUrl: reader.result };
+      renderAttachStrip();
+    };
+    reader.readAsDataURL(f);
+  } else if(isText){
+    var tr = new FileReader();
+    tr.onload = function(){ pendingFile = { kind:'text', text: tr.result, name: f.name }; renderAttachStrip(); };
+    tr.readAsText(f);
+  } else if(isDocx){
+    var dr = new FileReader();
+    dr.onload = function(){
+      extractDocxText(dr.result).then(function(text){
+        if(text && text.trim()){ pendingFile = { kind:'text', text:text, name:f.name }; }
+        else { alert("I couldn't read text from that Word file. Try saving it as a PDF and uploading that instead."); }
+        renderAttachStrip();
+      }).catch(function(){ alert("I couldn't read that Word file. Try saving it as a PDF and uploading that instead."); });
+    };
+    dr.readAsArrayBuffer(f);
+  } else {
+    alert("I can read photos, PDFs, text files, and Word documents. For other files, try saving as a PDF.");
+  }
+  input.value = '';
+}
+/* Extract plain text from a .docx (a .docx is a zip; word/document.xml holds the text). */
+function extractDocxText(arrayBuffer){
+  return new Promise(function(resolve, reject){
+    try{
+      // .docx stores document.xml with DEFLATE; use SheetJS's CFB? No — use a tiny zip scan.
+      var bytes = new Uint8Array(arrayBuffer);
+      // Find the local file header for word/document.xml
+      var text = '';
+      // Use DecompressionStream if available for the raw deflate stream
+      findZipEntry(bytes, 'word/document.xml').then(function(xml){
+        if(!xml){ resolve(''); return; }
+        // strip XML: paragraphs -> newlines, then remove tags
+        var t = xml.replace(/<\/w:p>/g,'\n').replace(/<w:tab\/>/g,'\t').replace(/<[^>]+>/g,'');
+        t = t.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+        resolve(t.trim());
+      }).catch(reject);
+    }catch(e){ reject(e); }
+  });
+}
+/* Minimal ZIP reader: locate an entry by name and inflate it using DecompressionStream. */
+function findZipEntry(bytes, target){
+  return new Promise(function(resolve, reject){
+    try{
+      var dv = new DataView(bytes.buffer);
+      var i = 0, found=null;
+      // scan local file headers (signature 0x04034b50)
+      while(i < bytes.length-4){
+        var sig = dv.getUint32(i, true);
+        if(sig === 0x04034b50){
+          var method = dv.getUint16(i+8, true);
+          var compSize = dv.getUint32(i+18, true);
+          var nameLen = dv.getUint16(i+26, true);
+          var extraLen = dv.getUint16(i+28, true);
+          var nameBytes = bytes.slice(i+30, i+30+nameLen);
+          var entryName = new TextDecoder().decode(nameBytes);
+          var dataStart = i+30+nameLen+extraLen;
+          if(entryName === target){
+            var comp = bytes.slice(dataStart, dataStart+compSize);
+            if(method === 0){ resolve(new TextDecoder().decode(comp)); return; }
+            // raw deflate -> inflate
+            var ds = new DecompressionStream('deflate-raw');
+            var stream = new Response(comp).body.pipeThrough(ds);
+            new Response(stream).text().then(resolve).catch(reject);
+            return;
+          }
+          i = dataStart + compSize;
+        } else { i++; }
+      }
+      resolve(null);
+    }catch(e){ reject(e); }
+  });
+}
+function renderAttachStrip(){
+  var strip = document.getElementById('attachstrip');
+  if(!pendingFile){ strip.style.display='none'; strip.innerHTML=''; return; }
+  strip.style.display='flex';
+  var thumb = pendingFile.kind==='image'
+    ? '<img src="'+pendingFile.dataUrl+'" alt="">'
+    : '<span class="fi"><i class="ti ti-file-text"></i></span>';
+  strip.innerHTML = '<div class="attach-chip">'+thumb+'<span>'+escapeHtml(pendingFile.name)+'</span><button class="x" onclick="clearAttach()">×</button></div>';
+}
+function clearAttach(){ pendingFile=null; renderAttachStrip(); }
+
+function growInput(el){
+  el.style.height='auto';
+  el.style.height=Math.min(el.scrollHeight, 140)+'px';
+}
+function sendChat(){
+  var input=document.getElementById('chatinput');
+  var q=input.value.trim();
+  if(!q && !pendingFile) return;
+  input.value='';
+  input.style.height='auto';
+  var attached = pendingFile;
+  if(attached){
+    pushUser((q||'(attached my work)') + '  📎 '+attached.name);
+  } else {
+    pushUser(q);
+  }
+  clearAttach();
+  callJJ(q || "Here is my work — please help with it.", false, attached);
+}
+function callJJ(userText, isToolSeed, attached){
+  var bodyEl = pushJJ();
+  if(!miniJJready()){
+    bodyEl.classList.remove('typing');
+    bodyEl.parentElement.classList.add('err');
+    bodyEl.innerHTML="I'm not connected to my brain yet! 🐻 A teacher needs to set me up in the <b>Teacher</b> panel.";
+    return;
+  }
+  qCount++; updateStats();
+
+  // Build user message content. With an attachment, use a content-block array.
+  var userContent;
+  if(attached){
+    if(attached.kind==='text'){
+      // Word/text files: send the extracted text inline with the question.
+      userContent = userText + "\n\n--- Attached file: "+attached.name+" ---\n" + attached.text;
+    } else {
+      var block;
+      if(attached.kind==='image'){
+        block = { type:"image", source:{ type:"base64", media_type:attached.media_type, data:attached.data } };
+      } else {
+        block = { type:"document", source:{ type:"base64", media_type:"application/pdf", data:attached.data } };
+      }
+      userContent = [ block, { type:"text", text:userText } ];
+    }
+  } else {
+    userContent = userText;
+  }
+  chatHistory.push({role:"user", content: userContent});
+
+  function showError(html){
+    bodyEl.classList.remove('typing');
+    bodyEl.parentElement.classList.add('err');
+    bodyEl.innerHTML = html;
+    document.getElementById('chatbody').scrollTop = 99999;
+  }
+
+  // Safety timeout so MiniJJ never spins forever
+  var controller = new AbortController();
+  var timedOut = false;
+  var timer = setTimeout(function(){ timedOut = true; controller.abort(); }, 45000);
+
+  var ep = miniJJendpoint();
+  fetch(ep.url,{
+    method:"POST",
+    signal: controller.signal,
+    headers: ep.headers,
+    body: JSON.stringify(Object.assign({
+      model:"claude-haiku-4-5-20251001",
+      max_tokens:4096,
+      system: buildSystem(),
+      messages: chatHistory
+    }, store.flags.websearch ? { tools:[{ type:"web_search_20250305", name:"web_search", max_uses:3 }] } : {}))
+  })
+  .then(function(r){
+    clearTimeout(timer);
+    return r.json().then(function(data){ return {ok:r.ok, status:r.status, data:data}; })
+                   .catch(function(){ return {ok:r.ok, status:r.status, data:null}; });
+  })
+  .then(function(res){
+    var data = res.data;
+    if(!res.ok || (data && data.error)){
+      var msg = (data && data.error && data.error.message) ? data.error.message : ('HTTP '+res.status);
+      var hint = "";
+      if(res.status===401) hint = "<br><br>👉 The API key looks invalid or expired. A teacher can re-paste it in the <b>Teacher</b> panel.";
+      else if(res.status===400 && /model/i.test(msg)) hint = "<br><br>👉 The model name may be wrong for this account.";
+      else if(res.status===429) hint = "<br><br>👉 Out of credit or rate-limited. Check billing in the Anthropic console.";
+      showError("Hmm, I couldn't reach my brain. <b>"+escapeHtml(msg)+"</b>"+hint);
+      return;
+    }
+    var txt = (data.content||[]).filter(function(b){return b.type==='text'}).map(function(b){return b.text}).join("\n");
+    if(!txt) txt = "(I got an empty reply — try asking again.)";
+    chatHistory.push({role:"assistant", content: txt});
+    bodyEl.classList.remove('typing');
+    bodyEl.innerHTML = renderReply(txt);
+    // Offer a PDF download ONLY when MiniJJ has produced a complete, downloadable deliverable.
+    var hasInteractive = /\[\[MCQ\]\]|\[\[MATCH\]\]|\[\[FILL\]\]|\[\[TF\]\]|\[\[ORDER\]\]|\[\[SHORT\]\]|\[\[CASE\]\]|\[\[MARK\]\]/.test(txt);
+    // A real question sheet: at least TWO numbered questions with blank answer lines.
+    var qMatches = txt.match(/Question\s+\d+\s*\([^)]*\)\s*\(\d+\s*marks?\)/gi) || [];
+    var hasQuestionSheet = !hasInteractive && qMatches.length >= 2 && /_{6,}/.test(txt);
+    // A real study sheet: explicitly framed AND substantial AND structured (2+ section headings).
+    var headingCount = (txt.match(/^#{1,3}\s+/gm) || []).length;
+    var hasStudySheet = !hasInteractive && /(study sheet|revision sheet|revision pack|summary sheet)/i.test(txt) && txt.length > 800 && headingCount >= 2;
+    if(hasStudySheet || hasQuestionSheet){
+      var kind = hasStudySheet ? 'summary' : 'notes';
+      var label = hasStudySheet ? 'Download my study sheet (PDF)' : 'Download the question sheet (PDF)';
+      var btn = document.createElement('button');
+      btn.className = 'dl-btn';
+      btn.innerHTML = '<i class="ti ti-download"></i> '+label;
+      btn.onclick = function(){ capturePDF(txt, kind); };
+      bodyEl.appendChild(btn);
+      var wbtn = document.createElement('button');
+      wbtn.className = 'dl-btn dl-word';
+      wbtn.innerHTML = '<i class="ti ti-file-text"></i> '+(hasStudySheet?'Download as Word':'Questions (Word)');
+      wbtn.onclick = function(){ downloadWord(txt, kind); };
+      bodyEl.appendChild(wbtn);
+    }
+    document.getElementById('chatbody').scrollTop = 99999;
+  })
+  .catch(function(e){
+    clearTimeout(timer);
+    if(timedOut){
+      showError("That took too long, so I stopped waiting. ⏱️ Try again — if it keeps happening, a teacher can check the connection in the <b>Teacher</b> panel.");
+    } else {
+      showError("I couldn't connect. <b>"+escapeHtml(e.message||'Network error')+"</b><br><br>This usually means the browser blocked the request (CORS), the key is wrong, or you're offline. The setup guide's secure backend fixes the browser-blocking case. 🐻");
+    }
+  });
+}
+
+/* init */
+checkConn();
+updateStats();
+</script>
+</body>
+</html>
